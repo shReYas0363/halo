@@ -55,6 +55,7 @@ from halo.models.attention.selection import (
     preferred_flash_impl,
     uses_fa4_dedicated_head_dim,
 )
+from halo.models.families.lfm2 import apply_fused_short_conv
 from halo.models.introspection.context_window import is_bounded_length, resolve_length_to_context
 from halo.models.introspection.modality import is_vlm_model
 from halo.models.mtp.spec import MtpHeadRequest
@@ -364,6 +365,8 @@ def load_model_and_tokenizer(
         mtp_head=mtp_head,
     )
     finalize_liger_after_direct_load(training_config, use_liger_kernel, model)
+    if getattr(args, "use_fused_short_conv", False):
+        apply_fused_short_conv(model)
     if context.policy_from_checkpoint:
         model.config._name_or_path = model_config.model_name_or_path
     return model, tokenizer

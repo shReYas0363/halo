@@ -2680,6 +2680,9 @@ MANIFEST: dict[str, TestSpec] = {
     "trainers/sft/test_sft_accelerate_modes.py": TestSpec(
         nproc=2, markers=("gpu", "core", "2gpu", "qwen3"), timeout=600
     ),
+    "trainers/sft/test_lfm2_short_conv_sft.py": TestSpec(
+        nproc=1, markers=("gpu", "core", "1gpu", "lfm2"), timeout=600
+    ),
     # The MoE suites are `full`; an fsdp-only launch would leave the EP lazy-load path untested (on LFM2 the
     # non-persistent expert_bias buffers land on meta).
     "trainers/sft/test_sft_families.py": TestSpec(

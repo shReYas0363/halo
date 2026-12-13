@@ -3,6 +3,8 @@
 and LoRA gradient flow, default-off config parsing, and no-op behavior on non-LFM2 models."""
 
 import copy
+from types import SimpleNamespace
+from unittest.mock import MagicMock
 
 import pytest
 import torch
@@ -15,6 +17,7 @@ from transformers.models.qwen3 import Qwen3Config, Qwen3ForCausalLM
 from halo.configs.parser import HaloArgumentParser
 from halo.configs.script_arguments import ModelLoadArguments
 from halo.configs.sft import SFTScriptArguments
+from halo.entrypoints import model_setup
 from halo.models.families import lfm2 as lfm2_family
 from halo.models.families.lfm2 import apply_fused_short_conv
 
@@ -269,6 +272,44 @@ def test_use_fused_short_conv_defaults_off_in_config_and_parser(tmp_path):
     cfg_opt_in.write_text("dataset: test\nuse_fused_short_conv: true\n", encoding="utf-8")
     (args_opt_in,) = parser.parse_dict(parser.load_values([str(cfg_opt_in)]))
     assert args_opt_in.use_fused_short_conv is True
+
+
+def test_load_model_and_tokenizer_wires_use_fused_short_conv(monkeypatch):
+    context = SimpleNamespace(
+        model_source="tiny",
+        parallelism_config=object(),
+        resume_checkpoint=None,
+        policy_from_checkpoint=False,
+    )
+    training_config = SimpleNamespace(use_liger_kernel=False, liger_kernel_config=None, seed=42)
+    model_config = SimpleNamespace(
+        model_name_or_path="tiny",
+        trust_remote_code=False,
+        attn_implementation=None,
+        model_revision=None,
+        tokenizer_subfolder=None,
+    )
+
+    monkeypatch.setattr(model_setup, "resolve_training_dtype", lambda _cfg: torch.float32)
+    monkeypatch.setattr(model_setup, "resolve_quantization_config", lambda _mc, _tc: None)
+    monkeypatch.setattr(model_setup, "finalize_liger_after_direct_load", lambda *_args: None)
+
+    for use_fused in (False, True):
+        model = _tiny_lfm2_moe()
+        monkeypatch.setattr(model_setup, "load_distributed_model", lambda *_a, m=model, **_kw: (m, MagicMock()))
+        args = SimpleNamespace(
+            reset_sinks=True,
+            train_sinks=False,
+            text_only_model=False,
+            use_fused_short_conv=use_fused,
+        )
+        loaded, _ = model_setup.load_model_and_tokenizer(context, training_config, model_config, args)
+        flags = [
+            getattr(mod.forward, "_halo_fused_short_conv", False)
+            for mod in loaded.modules()
+            if isinstance(mod, Lfm2MoeShortConv)
+        ]
+        assert flags == [use_fused, use_fused]
 
 
 if __name__ == "__main__":
