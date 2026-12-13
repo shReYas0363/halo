@@ -99,6 +99,13 @@ class ModelLoadArguments:
             "See agent-docs/models/gpt-oss.md#attention-sinks."
         },
     )
+    use_fused_short_conv: bool = field(
+        default=False,
+        metadata={
+            "help": "LFM2 / LFM2.5 only: patch Lfm2MoeShortConv and Lfm2ShortConv modules to run the fused "
+            "token-major Triton ShortConv kernel between in_proj and out_proj."
+        },
+    )
 
 
 @dataclass
