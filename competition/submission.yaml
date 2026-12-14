@@ -111,7 +111,7 @@ trajectories: []
 builds_on:
   - "Dao-AILab/causal-conv1d (unfused fallback path and reference behavior)"
   - "FlashAttention / DeepEP / HuggingFace Transformers Lfm2MoeForCausalLM & Lfm2ForCausalLM"
-writeup: ""
+writeup: "https://huggingface.co/spaces/shReYas0363/halo-lfm25-optimization"
 artifacts:
   - "competition/artifacts/lfm25_24b_h200x4/summary_24b_h200x4.json"
   - "competition/artifacts/lfm25_24b_h200x4/kernel_24b_microbench.json"
