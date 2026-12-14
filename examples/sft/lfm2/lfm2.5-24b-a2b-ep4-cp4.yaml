@@ -1,0 +1,53 @@
+# LFM2.5 24B-A2B — long-context EP4 x CP4 SFT on UltraChat 200K. See agent-docs/models/lfm2.md.
+# Launch: torchrun --nproc_per_node=4 scripts/training/sft.py <this config>
+
+# --- Model ---
+model_name_or_path: LiquidAI/LFM2.5-24B-A2B
+
+# --- Dataset ---
+dataset:
+- HuggingFaceH4/ultrachat_200k@train_sft
+conversation_field: messages
+test_size: 0.01
+assistant_message_template: "<|im_start|>assistant\n"
+pad_token: "<|pad|>"
+eos_token: "<|im_end|>"
+
+# --- Parallelism & MoE precision ---
+expert_parallel_size: 4              # 64 routed experts → 16/rank
+context_parallel_size: 4             # 8 KV heads → 2/rank (4 ranks total → DP=1)
+moe_balancing: bias_update           # LFM2 has no router auxiliary loss; update expert-selection bias
+fp32_router: true
+
+# --- Attention & kernels ---
+use_liger_kernel: false
+packing: false                       # required under context parallelism
+max_length: 65536                    # each rank holds 16,384 tokens
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4
+num_train_epochs: 1.0
+
+# --- Optimizer & LR schedule ---
+learning_rate: 5.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 32
+
+# --- Checkpointing & evaluation ---
+save_steps: 1000
+eval_strategy: steps
+eval_steps: 300
+save_total_limit: 1
+save_only_model: true
+output_dir: checkpoints/lfm2.5-24b-a2b-ep4-cp4
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+remove_unused_columns: false
+dataloader_num_workers: 2
+
+# --- PEFT ---
+use_peft: false

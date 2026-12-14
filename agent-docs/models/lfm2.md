@@ -1,6 +1,6 @@
 # LFM-2 MoE
 
-Liquid AI's `Lfm2MoeForCausalLM` is a hybrid MoE that interleaves short-convolution and full-attention layers, with sigmoid routing and an optional non-trainable `expert_bias` buffer for top-k selection correction. EP, ETP, and selective TP are supported; CP is blocked by the sequence-axis short-conv layers.
+Liquid AI's `Lfm2MoeForCausalLM` is a hybrid MoE that interleaves short-convolution and full-attention layers, with sigmoid routing and an optional non-trainable `expert_bias` buffer for top-k selection correction. EP, ETP, selective TP, and Ulysses CP (with `CP+EP`, `packing: false`, and `gradient_checkpointing`) are supported.
 
 Per-axis support: [Compatibility matrix](README.md#compatibility-matrix). Pipeline parallelism refuses the checkpoints at the tie gate, before the registry check: they tie their head (`tie_word_embeddings` is the config-class default) and ship no `lm_head` tensor.
 
@@ -27,11 +27,16 @@ also emit `seq_idx` for this family (`segment_markers_for` in `halo/models/segme
 turns it on by model type) and both conv paths honor it, which zeroes the cross-document term exactly
 rather than approximately.
 
-## Why CP isn't supported
+## Context Parallelism (CP)
 
-LFM-2 is architecturally hybrid: `Lfm2MoeDecoderLayer` interleaves `full_attention` blocks with `Lfm2MoeShortConv` layers (an `nn.Conv1d` over the sequence axis via `causal_conv1d_fn`), selected per layer by `config.layer_types`.
+LFM-2 is architecturally hybrid: `Lfm2MoeDecoderLayer` interleaves `full_attention` blocks (`Lfm2Attention` / `Lfm2MoeAttention`) with `Lfm2ShortConv` / `Lfm2MoeShortConv` layers (`conv_L_cache=3`, `conv_bias=false`).
 
-The short-conv layers mix tokens along the sequence axis, so a Ulysses sequence split would sever the convolution receptive field across CP ranks. That is the same blocker as Qwen3.5/3.6's `Qwen3_5MoeGatedDeltaNet`. No Ulysses wrapper is provided for the hybrid stack, so CP is unavailable on released LFM-2 checkpoints.
+Ulysses CP (`context_parallel_size > 1`, optionally combined with `expert_parallel_size`) splits sequences across ranks on attention via `Lfm2UlyssesAttention` and preserves exact short-conv causality across rank seams by exchanging 2-token boundary halos (`batch_isend_irecv`) inside the fused token-major Triton ShortConv kernel.
+
+Requirements and constraints:
+- `context_parallel_size` must divide `num_key_value_heads` (8 on LFM2.5-24B-A2B, so CP2, CP4, and CP8 are valid).
+- Text `Lfm2ForCausalLM` and `Lfm2MoeForCausalLM` with `conv_L_cache == 3`, `conv_bias == false`, and local chunk length >= 2 are supported.
+- `packing` must be `false` under CP (use `gradient_checkpointing: true` for long-context runs).
 
 ## RL chat template
 
@@ -45,7 +50,7 @@ switch ([Effort templates](../training-methods/async-grpo/reasoning.md#effort-te
 
 ## Configs
 
-The production SFT example is `examples/sft/lfm2/lfm2.5-8b-a1b-ultrachat-ep2.yaml`.
+Production SFT examples are `examples/sft/lfm2/lfm2.5-8b-a1b-ultrachat-ep2.yaml` and `examples/sft/lfm2/lfm2.5-24b-a2b-ep4-cp4.yaml` (long-context `EP4+CP4`).
 It trains `LiquidAI/LFM2.5-8B-A1B` on UltraChat with EP2 and gathered Hugging Face
 checkpoints, on packed 16,384-token rows without gradient checkpointing. A row holds about 43 GB of
 activations (LFM2-24B-A2B: about 70 GB). By computation (this shape has not run on the full-size model), that fits beside the EP state

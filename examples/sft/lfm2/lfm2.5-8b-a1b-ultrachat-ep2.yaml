@@ -1,4 +1,4 @@
-# LFM2.5 8B-A1B — EP2 SFT on UltraChat 200K. CP unsupported. See agent-docs/models/lfm2.md.
+# LFM2.5 8B-A1B — EP2 SFT on UltraChat 200K. See agent-docs/models/lfm2.md.
 # Launch: torchrun --nproc_per_node=2 scripts/training/sft.py <this config>
 
 # --- Model ---
