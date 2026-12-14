@@ -12,10 +12,11 @@ track: "opt-hf"
 
 partner_tracks: []
 
-title: "Fused token-major Triton ShortConv + 2-token halo-exchange Context Parallelism for LFM2 / LFM2.5"
+title: "Faster short convolutions and 128k context parallelism for LFM2.5"
 
 description: >
-  Combines two complementary optimizations for LiquidAI LFM2 / LFM2.5 hybrid models (LiquidAI/LFM2.5-24B-A2B):
+  Speed up supervised fine-tuning and unlock 128k long-context training for LiquidAI/LFM2.5-24B-A2B in Halo for the
+  Hugging Face optimization track. Combines two optimizations:
   (1) In-place default-on fused token-major Triton ShortConv kernels (halo/kernels/short_conv.py,
   halo/models/families/lfm2.py) operating directly on [B, T, 3*D] -> [B, T, D] with zero layout transposes,
   computing B*x -> seq_idx-isolated 3-tap depthwise conv -> C*out in registers, saving only (bcx, weight, seq_idx),
@@ -79,7 +80,7 @@ optimization:
   dataset: "HuggingFaceFW/fineweb-edu"
   subset: "sample-10BT"
   dataset_reason: ""
-  post: ""
+  post: "https://x.com/Shrey3007/status/2132382618218115126"
 
 # ------------------------------------------------------------------------------------------------------------
 # 5. Post-training tracks                                                                         (ft-* only)
@@ -106,7 +107,7 @@ partner:
 # ------------------------------------------------------------------------------------------------------------
 # 7. Which submission is judged, and the rest                                                   (every track)
 # ------------------------------------------------------------------------------------------------------------
-final_review: false
+final_review: true
 trajectories: []
 builds_on:
   - "Dao-AILab/causal-conv1d (unfused fallback path and reference behavior)"
@@ -125,7 +126,8 @@ artifacts:
 agents:
   - {name: "Antigravity CLI", model: "claude-opus-4-6-thinking"}
 notes: >
-  End-to-end 8-step sft.py UltraChat check (repro_sft_check.log, 16k B=2, EP=4): base train_runtime=37.44s
+  Long-context Context Parallelism unlocked (64k & 128k) plus training-loop step speedups and peak activation memory
+  savings. End-to-end 8-step sft.py UltraChat check (repro_sft_check.log, 16k B=2, EP=4): base train_runtime=37.44s
   (13,850 avg tok/s/GPU, 125.5 GiB reserved) vs work train_runtime=18.23s (16,090 avg tok/s/GPU, 109.9 GiB
   reserved). 30-layer isolated D=2048 BF16 ShortConv microbenchmark speedup: 1.88x (1k) to 6.22x (32k), saving
   up to 7.50 GiB forward activation tensor writes. Under EP4+CP4 at 64k, single-step probe succeeded up to B=4
