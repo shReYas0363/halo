@@ -866,6 +866,9 @@ MANIFEST: dict[str, TestSpec] = {
     "parallelism/cp/test_cp_fused_head_loss.py": TestSpec(
         nproc=2, markers=("gpu", "core", "2gpu", "cp", "qwen3"), args_matrix=_CP_ROSTER_ROWS, timeout=900
     ),
+    "parallelism/cp/test_cp_lfm2_sft.py": TestSpec(
+        nproc=2, markers=("gpu", "core", "2gpu", "cp", "ep", "moe", "lfm2"), timeout=900
+    ),
     "parallelism/ep/test_ep1_fsdp_shard_experts.py": TestSpec(
         nproc=2, markers=("gpu", "core", "2gpu", "ep", "moe", "gptoss"), timeout=1500
     ),

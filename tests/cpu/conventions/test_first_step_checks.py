@@ -150,11 +150,18 @@ def test_routing_dependent_params_are_each_roster_familys_routers_and_routed_exp
     model = cp_tiny_model(family, "cpu", torch.device("cpu"))
     names = [name for name, _ in model.named_parameters()]
     routed = [name for name in names if ROUTING_DEPENDENT_PARAM.search(name)]
-    assert all(".mlp.router." in n or ".mlp.gate." in n or ".mlp.experts." in n for n in routed), routed
-    assert {n for n in names if ".mlp.router." in n or ".mlp.gate." in n} <= set(routed)
+    assert all(
+        any(tok in n for tok in (".mlp.router.", ".mlp.gate.", ".mlp.experts.", ".feed_forward.gate.", ".feed_forward.experts."))
+        for n in routed
+    ), routed
+    assert {n for n in names if any(tok in n for tok in (".mlp.router.", ".mlp.gate.", ".feed_forward.gate."))} <= set(
+        routed
+    )
     assert not [n for n in routed if "shared_expert" in n]
     if has_routed_experts(model.config):
-        assert any(".mlp.experts." in n for n in routed) and any(".experts." not in n for n in routed), routed
+        assert any(".mlp.experts." in n or ".feed_forward.experts." in n for n in routed) and any(
+            ".experts." not in n for n in routed
+        ), routed
     else:
         assert routed == []
 

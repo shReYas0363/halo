@@ -26,7 +26,7 @@ from tests.common.training_checks import step_losses
 # PyTorch's warning when a backward crosses a collective with no autograd kernel: the gradient passes as the identity.
 AUTOGRAD_FALLBACK_WARNING = "autograd kernel was not registered"
 # Parameters whose gradients a near-tie top-k flip moves (the CP gradients block of tolerances.py).
-ROUTING_DEPENDENT_PARAM = re.compile(r"\.mlp\.(?:router|gate)\.[^.]+$|\.mlp\.experts\.")
+ROUTING_DEPENDENT_PARAM = re.compile(r"\.(?:mlp|feed_forward)\.(?:router|gate)\.[^.]+$|\.(?:mlp|feed_forward)\.experts\.")
 
 
 @dataclass
@@ -258,7 +258,7 @@ def parameter_gradient_checks(
             cosine, floor = cos_sim(a, b, label=name), other_floor
         elif a.any() and b.any():
             cosine, floor = cos_sim(a, b, label=name), TOL.grad_direction_cosine_min
-        elif ".mlp.experts." in name:
+        elif ".mlp.experts." in name or ".feed_forward.experts." in name:
             continue
         else:
             cosine, floor = 0.0, TOL.grad_direction_cosine_min
