@@ -91,6 +91,7 @@ FAMILIES: dict[str, CPFamily] = {
     "qwen3_moe": CPFamily(TINY_MOE_FAMILIES["qwen3_moe"]),
     "qwen3_vl": CPFamily(TINY_QWEN3_VL_FAMILY, moe=False),
     "gpt_oss": CPFamily(TINY_MOE_FAMILIES["gpt_oss"]),
+    "lfm2_moe": CPFamily(TINY_MOE_FAMILIES["lfm2_moe"]),
     "bailing_moe": CPFamily(TINY_MOE_FAMILIES["bailing_moe"]),
     "cohere2_moe": CPFamily(TINY_MOE_FAMILIES["cohere2_moe"]),
     "glm4_moe_lite": CPFamily(TINY_MOE_FAMILIES["glm4_moe_lite"]),

@@ -60,6 +60,23 @@ def _flash_attn_func(allow_fa4: bool = True):
         ) from error
 
 
+@functools.lru_cache(maxsize=2)
+def _flash_attn_varlen_func(allow_fa4: bool = True):
+    """``flash_attn_varlen_func`` matching :func:`_flash_attn_func` for packed sequences with ``cu_seqlens``."""
+    preferred = preferred_flash_impl(allow_fa4=allow_fa4)
+    if preferred != "flash_attention_2":
+        with contextlib.suppress(ImportError):
+            return _adapt_to_fa2_contract(flash_kernel(preferred, varlen=True))
+
+    try:
+        return flash_kernel("flash_attention_2", varlen=True)
+    except ImportError as error:
+        raise ImportError(
+            f"flash-attn is required for Context Parallelism, but neither {preferred} nor flash_attention_2 imports "
+            f"here. Run in the Blackwell or Hopper image, which ship flash-attn."
+        ) from error
+
+
 def rotate_half(x: torch.Tensor) -> torch.Tensor:
     x1 = x[..., : x.shape[-1] // 2]
     x2 = x[..., x.shape[-1] // 2 :]
@@ -102,7 +119,7 @@ class UlyssesAttention(nn.Module):
         self.layer_idx = original_attention.layer_idx
         self.head_dim = original_attention.head_dim
         self.scaling = self._resolve_scaling()
-        self.attention_dropout = original_attention.attention_dropout
+        self.attention_dropout = getattr(original_attention, "attention_dropout", 0.0)
         self.is_causal = original_attention.is_causal
         self.sliding_window = getattr(original_attention, "sliding_window", None)
 
@@ -155,7 +172,13 @@ class UlyssesAttention(nn.Module):
             cos, sin = position_embeddings
             query, key = self._apply_rotary(query, key, cos.unsqueeze(2), sin.unsqueeze(2), position_ids)
         query, key, value = sequence_to_heads(query, key, value, self.cp_group)
-        attn_output = heads_to_sequence(self._attend(query, key, value), self.cp_group)
+        cu_seqlens = kwargs.get("_cp_cu_seqlens")
+        max_seqlen = kwargs.get("_cp_max_seqlen")
+        if cu_seqlens is not None:
+            attended = self._attend_varlen(query, key, value, cu_seqlens, max_seqlen)
+        else:
+            attended = self._attend(query, key, value)
+        attn_output = heads_to_sequence(attended, self.cp_group)
         attn_output = self._post_attention(attn_output.reshape(batch_size, local_seq_len, -1), *extras)
         return getattr(self.original_attention, self.OUTPUT_PROJECTION)(attn_output), None
 
@@ -197,6 +220,34 @@ class UlyssesAttention(nn.Module):
             window_size=(window - 1, window - 1) if window and key.shape[1] > window else (-1, -1),
             deterministic=flash_attention_deterministic(),
         )
+
+    def _attend_varlen(
+        self,
+        query: torch.Tensor,
+        key: torch.Tensor,
+        value: torch.Tensor,
+        cu_seqlens: torch.Tensor,
+        max_seqlen: int | None,
+    ) -> torch.Tensor:
+        """Packed varlen flash attention over concatenated ``[B * T_global, H_local, D]`` sequences."""
+        batch_size, seq_len = query.shape[:2]
+        eff_max = seq_len if max_seqlen is None else int(max_seqlen)
+        window = self.sliding_window
+        out = _flash_attn_varlen_func(self._allow_fa4)(
+            query.reshape(batch_size * seq_len, *query.shape[2:]),
+            key.reshape(batch_size * seq_len, *key.shape[2:]),
+            value.reshape(batch_size * seq_len, *value.shape[2:]),
+            cu_seqlens_q=cu_seqlens,
+            cu_seqlens_k=cu_seqlens,
+            max_seqlen_q=eff_max,
+            max_seqlen_k=eff_max,
+            dropout_p=0.0 if not self.training else self.attention_dropout,
+            softmax_scale=self.scaling,
+            causal=self.is_causal,
+            window_size=(window - 1, window - 1) if window and eff_max > window else (-1, -1),
+            deterministic=flash_attention_deterministic(),
+        )
+        return out.reshape(batch_size, seq_len, *query.shape[2:])
 
     def _post_attention(self, attn_output: torch.Tensor, *extras: torch.Tensor) -> torch.Tensor:
         """Family hook on the attention output just before the output projection (default: identity)."""

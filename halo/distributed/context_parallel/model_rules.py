@@ -8,8 +8,10 @@ import torch.nn as nn
 
 from halo.distributed.context_parallel.config import CPConfigError
 from halo.distributed.context_parallel.families import ULYSSES_ATTENTION_MAP, ULYSSES_GATED_DELTA_MAP
+from halo.distributed.context_parallel.short_conv import reject_unsupported_cp_short_conv
 from halo.models.attention.layout import LINEAR_ATTENTION_LAYER_TYPE, has_linear_attention_layers
 from halo.models.attention.selection import VARLEN_ATTN_IMPLEMENTATIONS, effective_attn_implementation
+from halo.models.families.lfm2 import SHORT_CONV_CLASSES
 from halo.models.introspection.config_access import get_config_field, text_config
 from halo.models.introspection.modality import config_declares_multimodality
 from halo.models.moe.config_fields import has_routed_experts
@@ -109,6 +111,13 @@ def reject_unsupported_ulysses_model(model: nn.Module, cp_size: int) -> None:
         detail = _UNSUPPORTED_SEQUENCE_AXIS_LAYERS.get(class_name)
         if detail is not None:
             raise CPConfigError(f"Ulysses CP cannot run on a model that instantiates {class_name!r}: {detail}")
+        if isinstance(module, SHORT_CONV_CLASSES):
+            if config_declares_multimodality(config):
+                raise CPConfigError(
+                    "LFM2 ShortConv CP supports text-only models. Load the text tower with text_only_model: true, "
+                    "or disable context_parallel_size."
+                )
+            reject_unsupported_cp_short_conv(module)
 
     # The config-only signal, for modules not instantiated yet (meta-init).
     if has_linear_attention_layers(config):

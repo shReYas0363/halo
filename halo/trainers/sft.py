@@ -216,6 +216,14 @@ class DistributedSFTTrainer(DistributedTrainerMixin, SFTTrainer):
         for key, fill in fills.items():
             if key in inputs:
                 inputs[key] = torch.nn.functional.pad(inputs[key], (0, pad_len), value=fill)
+        if "seq_idx" in inputs:
+            seq = inputs["seq_idx"]
+            tail = (
+                seq[:, -1:] + 1
+                if seq.shape[1] > 0
+                else torch.zeros((seq.shape[0], 1), dtype=seq.dtype, device=seq.device)
+            )
+            inputs["seq_idx"] = torch.cat([seq, tail.expand(-1, pad_len)], dim=1)
 
     def _weigh_router_aux_loss(self, model, loss, outputs, num_items_in_batch):
         """``coef x mean(aux)`` per optimizer step, ``coef x aux`` in an eval batch; HF's ``num_items_in_batch`` path

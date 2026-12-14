@@ -291,6 +291,8 @@
   "Qwen3_5MoeAttention": "Qwen3_5MoeUlyssesAttention",
   "Qwen3_5Attention": "Qwen3_5MoeUlyssesAttention",
   "MuseGlimmerTextAttention": "MuseGlimmerUlyssesAttention",
+  "Lfm2MoeAttention": "Lfm2UlyssesAttention",
+  "Lfm2Attention": "Lfm2UlyssesAttention",
   "GptOssAttention": "GptOssUlyssesAttention",
   "Cohere2MoeAttention": "Cohere2MoeUlyssesAttention",
   "BailingMoeV2Attention": "BailingMoeV2UlyssesAttention",

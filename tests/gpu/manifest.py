@@ -181,6 +181,7 @@ _CP_MOE_FAMILIES = (
     "cohere2_moe",
     "glm4_moe_lite",
     "gpt_oss",
+    "lfm2_moe",
     "mistral4",
     "qwen3_5_moe_text",
     "qwen3_moe",

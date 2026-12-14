@@ -18,6 +18,7 @@ from halo.distributed.context_parallel.config import CPConfig, CPConfigError
 from halo.distributed.context_parallel.families import ULYSSES_ATTENTION_MAP, ULYSSES_GATED_DELTA_MAP
 from halo.distributed.context_parallel.model_rules import reject_unsupported_ulysses_model
 from halo.distributed.context_parallel.sequence_chunks import cp_local_targets, split_sequence_for_cp
+from halo.distributed.context_parallel.short_conv import apply_cp_short_conv
 from halo.distributed.expert_parallel.deepep.capacity import bump_forward_generation
 from halo.distributed.expert_parallel.moe_layer.layer import named_ep_layers
 from halo.kernels.logprobs import LABEL_IGNORE_INDEX, chunked_token_sum, cross_entropy_sum, logit_chunk_rows
@@ -70,9 +71,12 @@ class UlyssesModel(nn.Module):
         """The wrapped model's outputs on this rank's chunk, with ``loss`` against the full ``labels``. A training
         forward under the fused head loss keeps one position's logits, scores the backbone's hidden states through the
         fused kernel, and returns ``logits=None`` with ``token_accuracy``."""
-        local_input_ids, local_attention_mask, local_position_ids = self._split_inputs(
+        if kwargs.get("use_cache") not in (None, False):
+            raise ValueError("Context Parallelism requires use_cache=False.")
+        local_input_ids, local_attention_mask, local_position_ids, local_kwargs = self._split_inputs(
             input_ids, attention_mask, position_ids, kwargs
         )
+        local_kwargs.pop("use_cache", None)
         head_loss = self._fused_head_loss if labels is not None and torch.is_grad_enabled() else None
         if labels is None and torch.is_grad_enabled() and self._fused_loss_requested and is_global_main_process():
             warn_once(
@@ -84,7 +88,7 @@ class UlyssesModel(nn.Module):
                 "runs the fused loss.",
             )
         if head_loss is not None:
-            kwargs["logits_to_keep"] = 1
+            local_kwargs["logits_to_keep"] = 1
         # labels=None: the boundary-aware loss below replaces the model's.
         # The final hidden states the verified head path projects, captured off the backbone for the fused loss.
         capture = (
@@ -97,10 +101,11 @@ class UlyssesModel(nn.Module):
         with capture as captured:
             outputs = self.model(
                 input_ids=local_input_ids,
-                attention_mask=self._backbone_attention_mask(local_attention_mask, kwargs),
+                attention_mask=self._backbone_attention_mask(local_attention_mask, local_kwargs),
                 labels=None,
                 position_ids=local_position_ids,
-                **kwargs,
+                use_cache=False,
+                **local_kwargs,
             )
         if labels is None:
             return outputs
@@ -132,7 +137,7 @@ class UlyssesModel(nn.Module):
         if kwargs.get("use_cache") not in (None, False):
             raise ValueError("forward_hidden_states requires use_cache=False under Context Parallelism.")
         kwargs.pop("use_cache", None)
-        local_input_ids, local_attention_mask, local_position_ids = self._split_inputs(
+        local_input_ids, local_attention_mask, local_position_ids, local_kwargs = self._split_inputs(
             input_ids, attention_mask, position_ids, kwargs
         )
         base = base_transformers_model(self.model)
@@ -142,10 +147,10 @@ class UlyssesModel(nn.Module):
         bump_forward_generation()
         return backbone(
             input_ids=local_input_ids,
-            attention_mask=self._backbone_attention_mask(local_attention_mask, kwargs),
+            attention_mask=self._backbone_attention_mask(local_attention_mask, local_kwargs),
             position_ids=local_position_ids,
             use_cache=False,
-            **kwargs,
+            **local_kwargs,
         ).last_hidden_state
 
     def generate(self, *args, **kwargs):
@@ -219,7 +224,21 @@ class UlyssesModel(nn.Module):
                 torch.arange(seq_len, device=input_ids.device, dtype=torch.long).unsqueeze(0).expand(batch_size, -1)
             )
         local_position_ids = split_sequence_for_cp(position_ids, self.cp_config)
-        return local_input_ids, local_attention_mask, local_position_ids
+        local_kwargs = dict(kwargs)
+        full_seq_idx = local_kwargs.get("seq_idx")
+        if full_seq_idx is not None:
+            caller_cu = local_kwargs.pop("cu_seq_lens_q", None)
+            local_kwargs.pop("cu_seq_lens_k", None)
+            caller_max = local_kwargs.pop("max_length_q", None)
+            local_kwargs.pop("max_length_k", None)
+            if caller_cu is not None and caller_max is not None:
+                cu_seqlens, max_seqlen = caller_cu, int(caller_max)
+            else:
+                cu_seqlens, max_seqlen = _cu_seqlens_from_seq_idx(full_seq_idx)
+            local_kwargs["seq_idx"] = split_sequence_for_cp(full_seq_idx, self.cp_config)
+            local_kwargs["_cp_cu_seqlens"] = cu_seqlens
+            local_kwargs["_cp_max_seqlen"] = max_seqlen
+        return local_input_ids, local_attention_mask, local_position_ids, local_kwargs
 
     def _backbone_attention_mask(self, attention_mask: torch.Tensor | None, kwargs: dict) -> torch.Tensor | None:
         """The chunk's ``attention_mask`` where the wrapped forward reads it outside attention, else ``None``:
@@ -331,9 +350,25 @@ def apply_ulysses_attention(model: nn.Module, cp_group: dist.ProcessGroup, cp_si
             f"each rank's local sequence chunk only. The model has none of the supported attention "
             f"classes: {tuple(ULYSSES_ATTENTION_MAP)}."
         )
-    logger.info(f"✓ Patched {patched} attention layers for Ulysses CP")
+    patched += apply_cp_short_conv(model, cp_group, cp_size)
+    logger.info(f"✓ Patched {patched} layers for Ulysses CP")
 
     return patched
+
+
+def _cu_seqlens_from_seq_idx(seq_idx: torch.Tensor) -> tuple[torch.Tensor, int]:
+    """Full-sequence packed ``(cu_seqlens, max_seqlen)`` from ``[B, T]`` ``seq_idx``, splitting at row seams too."""
+    B, T = seq_idx.shape
+    if B == 0 or T == 0:
+        return torch.zeros(1, dtype=torch.int32, device=seq_idx.device), 0
+    boundaries = torch.zeros((B, T), dtype=torch.bool, device=seq_idx.device)
+    boundaries[:, 0] = True
+    if T > 1:
+        boundaries[:, 1:] = seq_idx[:, 1:] != seq_idx[:, :-1]
+    starts = torch.nonzero(boundaries.reshape(-1), as_tuple=False).squeeze(-1).to(torch.int32)
+    cu_seqlens = torch.cat([starts, torch.tensor([B * T], dtype=torch.int32, device=seq_idx.device)])
+    max_seqlen = int((cu_seqlens[1:] - cu_seqlens[:-1]).max().item())
+    return cu_seqlens, max_seqlen
 
 
 def stale_dense_mlp_keys(keys, ep_mlp_paths=frozenset()):

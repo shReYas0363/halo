@@ -154,6 +154,20 @@ class GptOssUlyssesAttention(UlyssesAttention):
         return torch.cat((first_, second_), dim=-1)
 
 
+class Lfm2UlyssesAttention(UlyssesAttention):
+    """LFM2 / LFM2.5: GQA with per-head ``q_layernorm``/``k_layernorm``, rotate-half RoPE, and ``out_proj``."""
+
+    HF_MODULE_NAMES = ("Lfm2MoeAttention", "Lfm2Attention")
+    OUTPUT_PROJECTION = "out_proj"
+
+    def _project_qkv(
+        self, hidden_states: torch.Tensor, batch_size: int, local_seq_len: int
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        attn = self.original_attention
+        query, key, value = super()._project_qkv(hidden_states, batch_size, local_seq_len)
+        return attn.q_layernorm(query), attn.k_layernorm(key), value
+
+
 class Mistral4UlyssesAttention(MLAUlyssesAttention):
     """Mistral4 (the text backbone of mistral3 VLMs): MLA with Q scaled by the position-dependent llama-4
     factor after RoPE, which ``Mistral4Attention.forward`` applies unconditionally."""
