@@ -1,0 +1,188 @@
+{
+  "max_fit_base": {
+    "1024": 32,
+    "2048": 16,
+    "4096": 8,
+    "8192": 4,
+    "16384": 2,
+    "32768": 1
+  },
+  "probe_records_base": [
+    {
+      "seq_len": 1024,
+      "batch_size": 32,
+      "status": "ok",
+      "peak_mib": 85781.90673828125
+    },
+    {
+      "seq_len": 2048,
+      "batch_size": 16,
+      "status": "ok",
+      "peak_mib": 108767.83984375
+    },
+    {
+      "seq_len": 4096,
+      "batch_size": 16,
+      "status": "oom",
+      "peak_mib": null
+    },
+    {
+      "seq_len": 4096,
+      "batch_size": 8,
+      "status": "ok",
+      "peak_mib": 108758.3115234375
+    },
+    {
+      "seq_len": 8192,
+      "batch_size": 8,
+      "status": "oom",
+      "peak_mib": null
+    },
+    {
+      "seq_len": 8192,
+      "batch_size": 4,
+      "status": "ok",
+      "peak_mib": 108769.486328125
+    },
+    {
+      "seq_len": 16384,
+      "batch_size": 4,
+      "status": "oom",
+      "peak_mib": null
+    },
+    {
+      "seq_len": 16384,
+      "batch_size": 2,
+      "status": "ok",
+      "peak_mib": 108786.90869140625
+    },
+    {
+      "seq_len": 32768,
+      "batch_size": 2,
+      "status": "oom",
+      "peak_mib": null
+    },
+    {
+      "seq_len": 32768,
+      "batch_size": 1,
+      "status": "ok",
+      "peak_mib": 108803.11767578125
+    }
+  ],
+  "max_fit_work": {
+    "1024": 32,
+    "2048": 16,
+    "4096": 8,
+    "8192": 4,
+    "16384": 2,
+    "32768": 1
+  },
+  "probe_records_work": [
+    {
+      "seq_len": 1024,
+      "batch_size": 32,
+      "status": "ok",
+      "peak_mib": 85781.90673828125
+    },
+    {
+      "seq_len": 2048,
+      "batch_size": 16,
+      "status": "ok",
+      "peak_mib": 108765.1845703125
+    },
+    {
+      "seq_len": 4096,
+      "batch_size": 16,
+      "status": "oom",
+      "peak_mib": null
+    },
+    {
+      "seq_len": 4096,
+      "batch_size": 8,
+      "status": "ok",
+      "peak_mib": 108759.5498046875
+    },
+    {
+      "seq_len": 8192,
+      "batch_size": 8,
+      "status": "oom",
+      "peak_mib": null
+    },
+    {
+      "seq_len": 8192,
+      "batch_size": 4,
+      "status": "ok",
+      "peak_mib": 108768.17041015625
+    },
+    {
+      "seq_len": 16384,
+      "batch_size": 4,
+      "status": "oom",
+      "peak_mib": null
+    },
+    {
+      "seq_len": 16384,
+      "batch_size": 2,
+      "status": "ok",
+      "peak_mib": 108780.3681640625
+    },
+    {
+      "seq_len": 32768,
+      "batch_size": 2,
+      "status": "oom",
+      "peak_mib": null
+    },
+    {
+      "seq_len": 32768,
+      "batch_size": 1,
+      "status": "ok",
+      "peak_mib": 108803.13916015625
+    }
+  ],
+  "shapes": [
+    [
+      1024,
+      1
+    ],
+    [
+      1024,
+      32
+    ],
+    [
+      2048,
+      1
+    ],
+    [
+      2048,
+      16
+    ],
+    [
+      4096,
+      1
+    ],
+    [
+      4096,
+      8
+    ],
+    [
+      8192,
+      1
+    ],
+    [
+      8192,
+      4
+    ],
+    [
+      16384,
+      1
+    ],
+    [
+      16384,
+      2
+    ],
+    [
+      32768,
+      1
+    ]
+  ]
+}

@@ -1,0 +1,1741 @@
+=== VERIFY REPRO WORK EP4+CP4 SFT ===
+W1214 06:29:06.872000 6936 torch/distributed/run.py:851] 
+W1214 06:29:06.872000 6936 torch/distributed/run.py:851] *****************************************
+W1214 06:29:06.872000 6936 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1214 06:29:06.872000 6936 torch/distributed/run.py:851] *****************************************
+NCCL version 2.31.2+cuda13.3
+
+[2026-12-14 06:29:26] j-shreyas0363-6b1f895983f78225c4a4646a-47ll2gxi-052b2-8pbzt:7002:7002 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):278 NCCL WARN NET/OFI Failed to initialize rdma protocol
+
+[2026-12-14 06:29:26] j-shreyas0363-6b1f895983f78225c4a4646a-47ll2gxi-052b2-8pbzt:7002:7002 [0] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):418 NCCL WARN NET/OFI aws-ofi-nccl initialization failed
+
+[2026-12-14 06:29:26] j-shreyas0363-6b1f895983f78225c4a4646a-47ll2gxi-052b2-8pbzt:7002:7002 [0] ncclResult_t nccl_net_ofi_init(ncclDebugLogger_t):79 NCCL WARN NET/OFI Initializing plugin failed
+
+[2026-12-14 06:29:26] j-shreyas0363-6b1f895983f78225c4a4646a-47ll2gxi-052b2-8pbzt:7002:7002 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+
+[2026-12-14 06:29:26] j-shreyas0363-6b1f895983f78225c4a4646a-47ll2gxi-052b2-8pbzt:7002:7002 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+
+[2026-12-14 06:29:26] j-shreyas0363-6b1f895983f78225c4a4646a-47ll2gxi-052b2-8pbzt:7002:7002 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+
+[2026-12-14 06:29:26] j-shreyas0363-6b1f895983f78225c4a4646a-47ll2gxi-052b2-8pbzt:7005:7005 [3] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):278 NCCL WARN NET/OFI Failed to initialize rdma protocol
+
+[2026-12-14 06:29:26] j-shreyas0363-6b1f895983f78225c4a4646a-47ll2gxi-052b2-8pbzt:7005:7005 [3] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):418 NCCL WARN NET/OFI aws-ofi-nccl initialization failed
+
+[2026-12-14 06:29:26] j-shreyas0363-6b1f895983f78225c4a4646a-47ll2gxi-052b2-8pbzt:7005:7005 [3] ncclResult_t nccl_net_ofi_init(ncclDebugLogger_t):79 NCCL WARN NET/OFI Initializing plugin failed
+
+[2026-12-14 06:29:26] j-shreyas0363-6b1f895983f78225c4a4646a-47ll2gxi-052b2-8pbzt:7005:7005 [3] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+
+[2026-12-14 06:29:26] j-shreyas0363-6b1f895983f78225c4a4646a-47ll2gxi-052b2-8pbzt:7005:7005 [3] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+
+[2026-12-14 06:29:26] j-shreyas0363-6b1f895983f78225c4a4646a-47ll2gxi-052b2-8pbzt:7005:7005 [3] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+
+[2026-12-14 06:29:27] j-shreyas0363-6b1f895983f78225c4a4646a-47ll2gxi-052b2-8pbzt:7004:7004 [2] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):278 NCCL WARN NET/OFI Failed to initialize rdma protocol
+
+[2026-12-14 06:29:27] j-shreyas0363-6b1f895983f78225c4a4646a-47ll2gxi-052b2-8pbzt:7004:7004 [2] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):418 NCCL WARN NET/OFI aws-ofi-nccl initialization failed
+
+[2026-12-14 06:29:27] j-shreyas0363-6b1f895983f78225c4a4646a-47ll2gxi-052b2-8pbzt:7004:7004 [2] ncclResult_t nccl_net_ofi_init(ncclDebugLogger_t):79 NCCL WARN NET/OFI Initializing plugin failed
+
+[2026-12-14 06:29:27] j-shreyas0363-6b1f895983f78225c4a4646a-47ll2gxi-052b2-8pbzt:7004:7004 [2] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+
+[2026-12-14 06:29:27] j-shreyas0363-6b1f895983f78225c4a4646a-47ll2gxi-052b2-8pbzt:7004:7004 [2] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+
+[2026-12-14 06:29:27] j-shreyas0363-6b1f895983f78225c4a4646a-47ll2gxi-052b2-8pbzt:7004:7004 [2] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+
+[2026-12-14 06:29:27] j-shreyas0363-6b1f895983f78225c4a4646a-47ll2gxi-052b2-8pbzt:7003:7003 [1] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):278 NCCL WARN NET/OFI Failed to initialize rdma protocol
+
+[2026-12-14 06:29:27] j-shreyas0363-6b1f895983f78225c4a4646a-47ll2gxi-052b2-8pbzt:7003:7003 [1] int nccl_net_ofi_create_plugin(nccl_net_ofi_plugin_t**):418 NCCL WARN NET/OFI aws-ofi-nccl initialization failed
+
+[2026-12-14 06:29:27] j-shreyas0363-6b1f895983f78225c4a4646a-47ll2gxi-052b2-8pbzt:7003:7003 [1] ncclResult_t nccl_net_ofi_init(ncclDebugLogger_t):79 NCCL WARN NET/OFI Initializing plugin failed
+
+[2026-12-14 06:29:27] j-shreyas0363-6b1f895983f78225c4a4646a-47ll2gxi-052b2-8pbzt:7003:7003 [1] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+
+[2026-12-14 06:29:27] j-shreyas0363-6b1f895983f78225c4a4646a-47ll2gxi-052b2-8pbzt:7003:7003 [1] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+
+[2026-12-14 06:29:27] j-shreyas0363-6b1f895983f78225c4a4646a-47ll2gxi-052b2-8pbzt:7003:7003 [1] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+12/14/2026 06:29:27 - INFO - halo.runtime.process_group - World process group already has a >= timeout (0:03:00); not shortening to 0:03:00.
+12/14/2026 06:29:28 - INFO - halo.runtime.filesystem - Shared-filesystem scope: {'DIST_SHARED_FILESYSTEM': 'shared', 'DIST_INPUT_SHARED_FILESYSTEM': 'shared', 'DIST_OUTPUT_SHARED_FILESYSTEM': 'shared'} (set DIST_SHARED_FILESYSTEM=0 for per-node local storage).
+12/14/2026 06:29:28 - INFO - halo.runtime.process_group - Initialized distributed: backend=nccl timeout=0:03:00 world_size=4
+/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+[INFO|training_args.py:1845] 2026-12-14 06:29:28,115 >> PyTorch: setting up devices
+/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+[INFO|training_args.py:1845] 2026-12-14 06:29:28,143 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-14 06:29:28,144 >> PyTorch: setting up devices
+[INFO|training_args.py:1845] 2026-12-14 06:29:28,144 >> PyTorch: setting up devices
+/usr/local/lib/python3.12/dist-packages/transformers/hf_argparser.py:380: FutureWarning: `pad_token` is deprecated and will be removed in v2.0.0. Set `tokenizer.pad_token` directly and pass it as `processing_class` to the trainer instead.
+  obj = dtype(**inputs)
+[INFO|configuration_utils.py:1041] 2026-12-14 06:29:28,182 >> loading configuration file /tmp/models/lfm25_24b/config.json
+[INFO|configuration_utils.py:1115] 2026-12-14 06:29:28,183 >> Model config Lfm2MoeConfig {
+  "architectures": [
+    "Lfm2MoeForCausalLM"
+  ],
+  "bos_token_id": 124894,
+  "conv_L_cache": 3,
+  "conv_bias": false,
+  "dtype": "bfloat16",
+  "eos_token_id": 124900,
+  "hidden_size": 2048,
+  "initializer_range": 0.02,
+  "intermediate_size": 11776,
+  "layer_types": [
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv"
+  ],
+  "max_position_embeddings": 131072,
+  "model_type": "lfm2_moe",
+  "moe_intermediate_size": 1536,
+  "norm_eps": 1e-05,
+  "norm_topk_prob": true,
+  "num_attention_heads": 32,
+  "num_dense_layers": 2,
+  "num_experts": 64,
+  "num_experts_per_tok": 4,
+  "num_hidden_layers": 40,
+  "num_key_value_heads": 8,
+  "output_router_logits": false,
+  "pad_token_id": 124893,
+  "rope_parameters": {
+    "rope_theta": 10000000.0,
+    "rope_type": "default"
+  },
+  "routed_scaling_factor": 1.0,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.26.0",
+  "use_cache": true,
+  "use_expert_bias": true,
+  "vocab_size": 128000
+}
+
+/usr/local/lib/python3.12/dist-packages/transformers/hf_argparser.py:380: FutureWarning: `pad_token` is deprecated and will be removed in v2.0.0. Set `tokenizer.pad_token` directly and pass it as `processing_class` to the trainer instead.
+  obj = dtype(**inputs)
+[INFO|configuration_utils.py:1041] 2026-12-14 06:29:28,210 >> loading configuration file /tmp/models/lfm25_24b/config.json
+[INFO|configuration_utils.py:1115] 2026-12-14 06:29:28,211 >> Model config Lfm2MoeConfig {
+  "architectures": [
+    "Lfm2MoeForCausalLM"
+  ],
+  "bos_token_id": 124894,
+  "conv_L_cache": 3,
+  "conv_bias": false,
+  "dtype": "bfloat16",
+  "eos_token_id": 124900,
+  "hidden_size": 2048,
+  "initializer_range": 0.02,
+  "intermediate_size": 11776,
+  "layer_types": [
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv"
+  ],
+  "max_position_embeddings": 131072,
+  "model_type": "lfm2_moe",
+  "moe_intermediate_size": 1536,
+  "norm_eps": 1e-05,
+  "norm_topk_prob": true,
+  "num_attention_heads": 32,
+  "num_dense_layers": 2,
+  "num_experts": 64,
+  "num_experts_per_tok": 4,
+  "num_hidden_layers": 40,
+  "num_key_value_heads": 8,
+  "output_router_logits": false,
+  "pad_token_id": 124893,
+  "rope_parameters": {
+    "rope_theta": 10000000.0,
+    "rope_type": "default"
+  },
+  "routed_scaling_factor": 1.0,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.26.0",
+  "use_cache": true,
+  "use_expert_bias": true,
+  "vocab_size": 128000
+}
+
+/usr/local/lib/python3.12/dist-packages/transformers/hf_argparser.py:380: FutureWarning: `pad_token` is deprecated and will be removed in v2.0.0. Set `tokenizer.pad_token` directly and pass it as `processing_class` to the trainer instead.
+  obj = dtype(**inputs)
+/usr/local/lib/python3.12/dist-packages/transformers/hf_argparser.py:380: FutureWarning: `pad_token` is deprecated and will be removed in v2.0.0. Set `tokenizer.pad_token` directly and pass it as `processing_class` to the trainer instead.
+  obj = dtype(**inputs)
+[INFO|configuration_utils.py:1041] 2026-12-14 06:29:28,216 >> loading configuration file /tmp/models/lfm25_24b/config.json
+[INFO|configuration_utils.py:1041] 2026-12-14 06:29:28,217 >> loading configuration file /tmp/models/lfm25_24b/config.json
+[INFO|configuration_utils.py:1115] 2026-12-14 06:29:28,218 >> Model config Lfm2MoeConfig {
+  "architectures": [
+    "Lfm2MoeForCausalLM"
+  ],
+  "bos_token_id": 124894,
+  "conv_L_cache": 3,
+  "conv_bias": false,
+  "dtype": "bfloat16",
+  "eos_token_id": 124900,
+  "hidden_size": 2048,
+  "initializer_range": 0.02,
+  "intermediate_size": 11776,
+  "layer_types": [
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv"
+  ],
+  "max_position_embeddings": 131072,
+  "model_type": "lfm2_moe",
+  "moe_intermediate_size": 1536,
+  "norm_eps": 1e-05,
+  "norm_topk_prob": true,
+  "num_attention_heads": 32,
+  "num_dense_layers": 2,
+  "num_experts": 64,
+  "num_experts_per_tok": 4,
+  "num_hidden_layers": 40,
+  "num_key_value_heads": 8,
+  "output_router_logits": false,
+  "pad_token_id": 124893,
+  "rope_parameters": {
+    "rope_theta": 10000000.0,
+    "rope_type": "default"
+  },
+  "routed_scaling_factor": 1.0,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.26.0",
+  "use_cache": true,
+  "use_expert_bias": true,
+  "vocab_size": 128000
+}
+
+[INFO|configuration_utils.py:1115] 2026-12-14 06:29:28,218 >> Model config Lfm2MoeConfig {
+  "architectures": [
+    "Lfm2MoeForCausalLM"
+  ],
+  "bos_token_id": 124894,
+  "conv_L_cache": 3,
+  "conv_bias": false,
+  "dtype": "bfloat16",
+  "eos_token_id": 124900,
+  "hidden_size": 2048,
+  "initializer_range": 0.02,
+  "intermediate_size": 11776,
+  "layer_types": [
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv"
+  ],
+  "max_position_embeddings": 131072,
+  "model_type": "lfm2_moe",
+  "moe_intermediate_size": 1536,
+  "norm_eps": 1e-05,
+  "norm_topk_prob": true,
+  "num_attention_heads": 32,
+  "num_dense_layers": 2,
+  "num_experts": 64,
+  "num_experts_per_tok": 4,
+  "num_hidden_layers": 40,
+  "num_key_value_heads": 8,
+  "output_router_logits": false,
+  "pad_token_id": 124893,
+  "rope_parameters": {
+    "rope_theta": 10000000.0,
+    "rope_type": "default"
+  },
+  "routed_scaling_factor": 1.0,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.26.0",
+  "use_cache": true,
+  "use_expert_bias": true,
+  "vocab_size": 128000
+}
+
+12/14/2026 06:29:28 - INFO - halo.distributed.parallelism_config - ============================================================
+PARALLELISM: EP=4 (node) + CP=4
+  World: 4 (1 nodes × 4 GPUs)
+  Data parallel: 1 distinct batches
+  Gradient sync: 4 ranks
+  EP groups: 1
+  CP groups: 1
+============================================================
+12/14/2026 06:29:28 - INFO - halo.data.pipeline.coordinated_map - [loading dataset HuggingFaceH4/ultrachat_200k@train_sft] Main (rank 0)...
+12/14/2026 06:29:28 - INFO - halo.data.sources.loading - Loading dataset from HuggingFace Hub: HuggingFaceH4/ultrachat_200k (split=train_sft)
+12/14/2026 06:29:28 - INFO - httpx2 - HTTP Request: HEAD https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+12/14/2026 06:29:28 - WARNING - huggingface_hub.utils._http - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+12/14/2026 06:29:28 - INFO - httpx2 - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/datasets/HuggingFaceH4/ultrachat_200k/8049631c405ae6576f93f445c6b8166f76f5505a/README.md?%2Fdatasets%2FHuggingFaceH4%2Fultrachat_200k%2Fresolve%2Fmain%2FREADME.md=&etag=%22cb66122fec9b9bb2fc4dd7f5717f48aa22b12d0b%22 "HTTP/1.1 200 OK"
+12/14/2026 06:29:28 - INFO - httpx2 - HTTP Request: HEAD https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k/resolve/8049631c405ae6576f93f445c6b8166f76f5505a/ultrachat_200k.py "HTTP/1.1 404 Not Found"
+12/14/2026 06:29:29 - INFO - httpx2 - HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/HuggingFaceH4/ultrachat_200k/HuggingFaceH4/ultrachat_200k.py "HTTP/1.1 404 Not Found"
+12/14/2026 06:29:29 - INFO - httpx2 - HTTP Request: GET https://huggingface.co/api/datasets/HuggingFaceH4/ultrachat_200k/revision/8049631c405ae6576f93f445c6b8166f76f5505a "HTTP/1.1 200 OK"
+12/14/2026 06:29:29 - INFO - httpx2 - HTTP Request: HEAD https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k/resolve/8049631c405ae6576f93f445c6b8166f76f5505a/.huggingface.yaml "HTTP/1.1 404 Not Found"
+12/14/2026 06:29:29 - INFO - httpx2 - HTTP Request: GET https://datasets-server.huggingface.co/info?dataset=HuggingFaceH4/ultrachat_200k "HTTP/1.1 200 OK"
+12/14/2026 06:29:29 - INFO - httpx2 - HTTP Request: GET https://huggingface.co/api/datasets/HuggingFaceH4/ultrachat_200k/tree/8049631c405ae6576f93f445c6b8166f76f5505a/data?recursive=false&expand=false "HTTP/1.1 200 OK"
+12/14/2026 06:29:29 - INFO - httpx2 - HTTP Request: GET https://huggingface.co/api/datasets/HuggingFaceH4/ultrachat_200k/tree/8049631c405ae6576f93f445c6b8166f76f5505a?recursive=false&expand=false "HTTP/1.1 200 OK"
+12/14/2026 06:29:29 - INFO - httpx2 - HTTP Request: HEAD https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k/resolve/8049631c405ae6576f93f445c6b8166f76f5505a/dataset_infos.json "HTTP/1.1 404 Not Found"
+12/14/2026 06:29:29 - INFO - halo.data.pipeline.coordinated_map - [loading dataset HuggingFaceH4/ultrachat_200k@train_sft] Main (rank 0) completed
+12/14/2026 06:29:29 - INFO - halo.data.pipeline.coordinated_map - [loading dataset HuggingFaceH4/ultrachat_200k@train_sft] Rank 2 from the main rank's output...
+12/14/2026 06:29:29 - INFO - halo.data.pipeline.coordinated_map - [loading dataset HuggingFaceH4/ultrachat_200k@train_sft] Rank 3 from the main rank's output...
+12/14/2026 06:29:29 - INFO - halo.data.pipeline.coordinated_map - [loading dataset HuggingFaceH4/ultrachat_200k@train_sft] Rank 1 from the main rank's output...
+12/14/2026 06:29:29 - INFO - halo.data.pipeline.coordinated_map - [loading dataset HuggingFaceH4/ultrachat_200k@train_sft] Rank 2 from the main rank's output completed
+12/14/2026 06:29:29 - INFO - halo.data.pipeline.coordinated_map - [loading dataset HuggingFaceH4/ultrachat_200k@train_sft] Rank 1 from the main rank's output completed
+12/14/2026 06:29:29 - INFO - halo.data.pipeline.coordinated_map - [loading dataset HuggingFaceH4/ultrachat_200k@train_sft] Rank 3 from the main rank's output completed
+12/14/2026 06:29:29 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty messages (train))] Main (rank 0)...
+12/14/2026 06:29:29 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty messages (train))] Main (rank 0) completed
+12/14/2026 06:29:29 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty messages (train))] Rank 2 from the main rank's output...
+12/14/2026 06:29:29 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty messages (train))] Rank 3 from the main rank's output...
+12/14/2026 06:29:29 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty messages (train))] Rank 1 from the main rank's output...
+12/14/2026 06:29:29 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty messages (train))] Rank 2 from the main rank's output completed
+12/14/2026 06:29:29 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty messages (train))] Rank 3 from the main rank's output completed
+12/14/2026 06:29:29 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty messages (train))] Rank 1 from the main rank's output completed
+12/14/2026 06:29:29 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty messages (test))] Main (rank 0)...
+12/14/2026 06:29:29 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty messages (test))] Main (rank 0) completed
+12/14/2026 06:29:29 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty messages (test))] Rank 2 from the main rank's output...
+12/14/2026 06:29:29 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty messages (test))] Rank 1 from the main rank's output...
+12/14/2026 06:29:29 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty messages (test))] Rank 3 from the main rank's output...
+12/14/2026 06:29:29 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty messages (test))] Rank 2 from the main rank's output completed
+12/14/2026 06:29:29 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty messages (test))] Rank 3 from the main rank's output completed
+12/14/2026 06:29:29 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty messages (test))] Rank 1 from the main rank's output completed
+12/14/2026 06:29:29 - INFO - halo.data.sources.corpus - Normalizing dataset schemas before concatenation...
+12/14/2026 06:29:29 - INFO - halo.data.sources.corpus - Concatenating 1 training datasets
+12/14/2026 06:29:29 - INFO - halo.data.sources.corpus - Concatenating 1 test datasets
+12/14/2026 06:29:29 - INFO - halo.data.sources.loading - Training data after schema normalization: 205786
+12/14/2026 06:29:29 - INFO - halo.data.sources.loading - Columns in training dataset: ['prompt', 'prompt_id', 'messages']
+12/14/2026 06:29:29 - INFO - halo.data.sources.loading - Test data after schema normalization: 2079
+12/14/2026 06:29:29 - INFO - halo.data.sources.loading - Columns in test dataset: ['prompt', 'prompt_id', 'messages']
+[INFO|configuration_utils.py:1041] 2026-12-14 06:29:29,563 >> loading configuration file /tmp/models/lfm25_24b/config.json
+[INFO|configuration_utils.py:1115] 2026-12-14 06:29:29,564 >> Model config Lfm2MoeConfig {
+  "architectures": [
+    "Lfm2MoeForCausalLM"
+  ],
+  "bos_token_id": 124894,
+  "conv_L_cache": 3,
+  "conv_bias": false,
+  "dtype": "bfloat16",
+  "eos_token_id": 124900,
+  "hidden_size": 2048,
+  "initializer_range": 0.02,
+  "intermediate_size": 11776,
+  "layer_types": [
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv"
+  ],
+  "max_position_embeddings": 131072,
+  "model_type": "lfm2_moe",
+  "moe_intermediate_size": 1536,
+  "norm_eps": 1e-05,
+  "norm_topk_prob": true,
+  "num_attention_heads": 32,
+  "num_dense_layers": 2,
+  "num_experts": 64,
+  "num_experts_per_tok": 4,
+  "num_hidden_layers": 40,
+  "num_key_value_heads": 8,
+  "output_router_logits": false,
+  "pad_token_id": 124893,
+  "rope_parameters": {
+    "rope_theta": 10000000.0,
+    "rope_type": "default"
+  },
+  "routed_scaling_factor": 1.0,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.26.0",
+  "use_cache": true,
+  "use_expert_bias": true,
+  "vocab_size": 128000
+}
+
+[INFO|configuration_utils.py:1041] 2026-12-14 06:29:29,568 >> loading configuration file /tmp/models/lfm25_24b/config.json
+[INFO|configuration_utils.py:1115] 2026-12-14 06:29:29,569 >> Model config Lfm2MoeConfig {
+  "architectures": [
+    "Lfm2MoeForCausalLM"
+  ],
+  "bos_token_id": 124894,
+  "conv_L_cache": 3,
+  "conv_bias": false,
+  "dtype": "bfloat16",
+  "eos_token_id": 124900,
+  "hidden_size": 2048,
+  "initializer_range": 0.02,
+  "intermediate_size": 11776,
+  "layer_types": [
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv"
+  ],
+  "max_position_embeddings": 131072,
+  "model_type": "lfm2_moe",
+  "moe_intermediate_size": 1536,
+  "norm_eps": 1e-05,
+  "norm_topk_prob": true,
+  "num_attention_heads": 32,
+  "num_dense_layers": 2,
+  "num_experts": 64,
+  "num_experts_per_tok": 4,
+  "num_hidden_layers": 40,
+  "num_key_value_heads": 8,
+  "output_router_logits": false,
+  "pad_token_id": 124893,
+  "rope_parameters": {
+    "rope_theta": 10000000.0,
+    "rope_type": "default"
+  },
+  "routed_scaling_factor": 1.0,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.26.0",
+  "use_cache": true,
+  "use_expert_bias": true,
+  "vocab_size": 128000
+}
+
+12/14/2026 06:29:29 - INFO - halo.models.attention.selection - flash_attention_3 is this GPU's flash backend (flash_attn_3 installed); model-level checks may move a model off it.
+12/14/2026 06:29:29 - WARNING - halo.models.attention.backend_setup - cuDNN SDPA is off on this SM 9.0 GPU: cuDNN 9.19.0 returns NaN in the query gradient of a masked call at a key length 64 mod 128 (pytorch/pytorch#196678), which a padded batch hits as a skipped optimizer step. Masked SDPA calls run the mem-efficient kernel instead. cuDNN 9.26.0 lifts this.
+12/14/2026 06:29:29 - INFO - halo.model_loading.lazy_safetensors.meta_shell - Config-only meta shell for AutoModelForCausalLM ignores load-only kwargs: ['revision']
+12/14/2026 06:29:29 - INFO - halo.model_loading.lazy_safetensors.meta_shell - Config-only meta shell for AutoModelForCausalLM ignores load-only kwargs: ['revision']
+[INFO|configuration_utils.py:1159] 2026-12-14 06:29:29,598 >> Generate config GenerationConfig {
+  "bos_token_id": 124894,
+  "eos_token_id": 124900,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "pad_token_id": 124893,
+  "use_cache": true
+}
+
+12/14/2026 06:29:29 - INFO - halo.model_loading.lazy_safetensors.meta_shell - Config-only meta shell for AutoModelForCausalLM ignores load-only kwargs: ['revision']
+12/14/2026 06:29:29 - INFO - halo.model_loading.lazy_safetensors.meta_shell - Config-only meta shell for AutoModelForCausalLM ignores load-only kwargs: ['revision']
+[INFO|configuration_utils.py:1113] 2026-12-14 06:29:29,688 >> loading configuration file /tmp/models/lfm25_24b/generation_config.json
+[INFO|configuration_utils.py:1159] 2026-12-14 06:29:29,688 >> Generate config GenerationConfig {
+  "bos_token_id": 124894,
+  "do_sample": true,
+  "eos_token_id": [
+    124900
+  ],
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "pad_token_id": 124893,
+  "repetition_penalty": 1.05,
+  "temperature": 0.1,
+  "top_k": 50,
+  "use_cache": true
+}
+
+12/14/2026 06:29:29 - INFO - halo.distributed.context_parallel.model_rules - ✓ Model validated for Ulysses CP: attn=flash_attention_3, class=Lfm2MoeAttention, Q_heads=32→8, KV_heads=8→2
+[INFO|configuration_utils.py:1041] 2026-12-14 06:29:29,690 >> loading configuration file /tmp/models/lfm25_24b/config.json
+12/14/2026 06:29:29 - INFO - halo.distributed.context_parallel.model_rules - ✓ Model validated for Ulysses CP: attn=flash_attention_3, class=Lfm2MoeAttention, Q_heads=32→8, KV_heads=8→2
+[INFO|configuration_utils.py:1115] 2026-12-14 06:29:29,691 >> Model config Lfm2MoeConfig {
+  "architectures": [
+    "Lfm2MoeForCausalLM"
+  ],
+  "bos_token_id": 124894,
+  "conv_L_cache": 3,
+  "conv_bias": false,
+  "dtype": "bfloat16",
+  "eos_token_id": 124900,
+  "hidden_size": 2048,
+  "initializer_range": 0.02,
+  "intermediate_size": 11776,
+  "layer_types": [
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv"
+  ],
+  "max_position_embeddings": 131072,
+  "model_type": "lfm2_moe",
+  "moe_intermediate_size": 1536,
+  "norm_eps": 1e-05,
+  "norm_topk_prob": true,
+  "num_attention_heads": 32,
+  "num_dense_layers": 2,
+  "num_experts": 64,
+  "num_experts_per_tok": 4,
+  "num_hidden_layers": 40,
+  "num_key_value_heads": 8,
+  "output_router_logits": false,
+  "pad_token_id": 124893,
+  "rope_parameters": {
+    "rope_theta": 10000000.0,
+    "rope_type": "default"
+  },
+  "routed_scaling_factor": 1.0,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.26.0",
+  "use_cache": true,
+  "use_expert_bias": true,
+  "vocab_size": 128000
+}
+
+12/14/2026 06:29:29 - INFO - halo.distributed.context_parallel.model_rules - ✓ Model validated for Ulysses CP: attn=flash_attention_3, class=Lfm2MoeAttention, Q_heads=32→8, KV_heads=8→2
+12/14/2026 06:29:29 - INFO - halo.distributed.context_parallel.model_rules - ✓ Model validated for Ulysses CP: attn=flash_attention_3, class=Lfm2MoeAttention, Q_heads=32→8, KV_heads=8→2
+12/14/2026 06:29:31 - INFO - halo.distributed.expert_parallel.config - EP Process Groups created (node-local):
+12/14/2026 06:29:31 - INFO - halo.distributed.expert_parallel.config -   - Number of EP groups: 1
+12/14/2026 06:29:31 - INFO - halo.distributed.expert_parallel.config -   - EP group ranks (rank 0): [0, 1, 2, 3]
+12/14/2026 06:29:31 - INFO - halo.distributed.expert_parallel.config -   - Expert replica ranks (rank 0): [0]
+12/14/2026 06:29:31 - INFO - halo.distributed.expert_parallel.config -   - Needs expert grad sync: False
+12/14/2026 06:29:31 - INFO - halo.distributed.expert_parallel.config - EP Config (node-local): ep_size=4, ep_group_size=4, world_size=4
+12/14/2026 06:29:31 - INFO - halo.distributed.expert_parallel.config -   NVLink domains=1, GPUs/domain=4
+12/14/2026 06:29:31 - INFO - halo.distributed.expert_parallel.config -   Gradient sync: 4 ranks
+12/14/2026 06:29:31 - INFO - halo.distributed.expert_parallel.config - EP and DP work orthogonally - experts can receive tokens from any batch
+12/14/2026 06:29:31 - INFO - halo.model_loading.parallel.cp - [Rank 2] Loading model for EP+Ulysses CP: ep=4, cp=4
+12/14/2026 06:29:31 - INFO - halo.model_loading.parallel.cp - [Rank 1] Loading model for EP+Ulysses CP: ep=4, cp=4
+12/14/2026 06:29:31 - INFO - halo.distributed.context_parallel.config - CP process groups created: cp_size=4, 1 groups per stage (= data-parallel size), 4 GPUs per NVLink domain; rank 0's group [0, 1, 2, 3]
+12/14/2026 06:29:31 - INFO - halo.model_loading.parallel.cp - [Rank 3] Loading model for EP+Ulysses CP: ep=4, cp=4
+12/14/2026 06:29:31 - INFO - halo.model_loading.parallel.cp - [Rank 0] Loading model for EP+Ulysses CP: ep=4, cp=4
+12/14/2026 06:29:31 - INFO - halo.model_loading.parallel.ep - [Rank 0] Using lazy safetensors loader from /tmp/models/lfm25_24b
+12/14/2026 06:29:31 - INFO - halo.model_loading.parallel.ep - [Rank 0] EP lazy loader: /tmp/models/lfm25_24b
+12/14/2026 06:29:31 - INFO - halo.model_loading.parallel.ep - [Rank 1] EP lazy loader: /tmp/models/lfm25_24b
+12/14/2026 06:29:31 - INFO - halo.model_loading.parallel.ep - [Rank 3] EP lazy loader: /tmp/models/lfm25_24b
+12/14/2026 06:29:31 - INFO - halo.distributed.expert_parallel.config - EP Config finalized: ep_size=4 distribution, ep_group_size=4, 64 experts
+12/14/2026 06:29:31 - INFO - halo.distributed.expert_parallel.config -   - Global rank 0, EP rank 0: 16 experts (indices 0-15)
+12/14/2026 06:29:31 - INFO - halo.model_loading.parallel.ep - [Rank 2] EP lazy loader: /tmp/models/lfm25_24b
+12/14/2026 06:29:31 - INFO - halo.distributed.expert_parallel.config - Expert and Data Parallelism work orthogonally:
+12/14/2026 06:29:31 - INFO - halo.distributed.expert_parallel.config -   - 4 ranks total, 1 EP groups
+12/14/2026 06:29:31 - INFO - halo.distributed.expert_parallel.config -   - Each EP group has 4 ranks, 4-way expert distribution
+12/14/2026 06:29:31 - INFO - halo.distributed.expert_parallel.config -   - All 4 ranks participate in gradient sync (DP)
+12/14/2026 06:29:31 - INFO - halo.model_loading.parallel.lazy_plan - [Rank 1] 7610 keys, 10 shards, format=PER_EXPERT
+12/14/2026 06:29:31 - INFO - halo.model_loading.parallel.lazy_plan - [Rank 1] Instantiating model on meta device...
+12/14/2026 06:29:31 - INFO - halo.model_loading.parallel.lazy_plan - [Rank 3] 7610 keys, 10 shards, format=PER_EXPERT
+12/14/2026 06:29:31 - INFO - halo.model_loading.parallel.lazy_plan - [Rank 2] 7610 keys, 10 shards, format=PER_EXPERT
+12/14/2026 06:29:31 - INFO - halo.model_loading.parallel.lazy_plan - [Rank 0] 7610 keys, 10 shards, format=PER_EXPERT
+12/14/2026 06:29:31 - INFO - halo.model_loading.parallel.lazy_plan - [Rank 3] Instantiating model on meta device...
+12/14/2026 06:29:31 - INFO - halo.model_loading.parallel.lazy_plan - [Rank 0] Instantiating model on meta device...
+12/14/2026 06:29:31 - INFO - halo.model_loading.parallel.lazy_plan - [Rank 2] Instantiating model on meta device...
+[INFO|modeling_utils.py:762] 2026-12-14 06:29:31,400 >> loading weights file /tmp/models/lfm25_24b/model.safetensors.index.json
+[INFO|configuration_utils.py:1159] 2026-12-14 06:29:31,405 >> Generate config GenerationConfig {
+  "bos_token_id": 124894,
+  "eos_token_id": 124900,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "pad_token_id": 124893,
+  "use_cache": true
+}
+
+
+Loading weights:   0%|          | 0/390 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 390/390 [00:00<00:00, 610.63it/s]
+[INFO|configuration_utils.py:1113] 2026-12-14 06:29:33,331 >> loading configuration file /tmp/models/lfm25_24b/generation_config.json
+[INFO|configuration_utils.py:1159] 2026-12-14 06:29:33,331 >> Generate config GenerationConfig {
+  "bos_token_id": 124894,
+  "do_sample": true,
+  "eos_token_id": [
+    124900
+  ],
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "pad_token_id": 124893,
+  "repetition_penalty": 1.05,
+  "temperature": 0.1,
+  "top_k": 50,
+  "use_cache": true
+}
+
+12/14/2026 06:29:33 - INFO - halo.model_loading.lazy_safetensors.meta_shell - Config-only meta shell for AutoModelForCausalLM ignores load-only kwargs: ['revision']
+[INFO|configuration_utils.py:1159] 2026-12-14 06:29:33,333 >> Generate config GenerationConfig {
+  "bos_token_id": 124894,
+  "eos_token_id": 124900,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "pad_token_id": 124893,
+  "use_cache": true
+}
+
+12/14/2026 06:29:33 - INFO - halo.model_loading.lazy_safetensors.meta_shell - Materialized 2/2 non-persistent buffer(s) the meta dispatch stranded, from a config-only twin of Lfm2MoeForCausalLM
+
+Loading weights:   0%|          | 0/390 [00:00<?, ?it/s][A
+Loading weights:   0%|          | 0/390 [00:00<?, ?it/s][A
+Loading weights:   0%|          | 0/390 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 390/390 [00:00<00:00, 612.96it/s]
+Loading weights: 100%|██████████| 390/390 [00:00<00:00, 597.80it/s]
+12/14/2026 06:29:34 - INFO - halo.model_loading.lazy_safetensors.meta_shell - Config-only meta shell for AutoModelForCausalLM ignores load-only kwargs: ['revision']
+12/14/2026 06:29:34 - INFO - halo.model_loading.lazy_safetensors.meta_shell - Config-only meta shell for AutoModelForCausalLM ignores load-only kwargs: ['revision']
+12/14/2026 06:29:34 - INFO - halo.model_loading.lazy_safetensors.meta_shell - Materialized 2/2 non-persistent buffer(s) the meta dispatch stranded, from a config-only twin of Lfm2MoeForCausalLM
+12/14/2026 06:29:34 - INFO - halo.model_loading.lazy_safetensors.meta_shell - Materialized 2/2 non-persistent buffer(s) the meta dispatch stranded, from a config-only twin of Lfm2MoeForCausalLM
+Loading weights: 100%|██████████| 390/390 [00:00<00:00, 620.16it/s]
+12/14/2026 06:29:35 - INFO - halo.model_loading.lazy_safetensors.meta_shell - Config-only meta shell for AutoModelForCausalLM ignores load-only kwargs: ['revision']
+12/14/2026 06:29:35 - INFO - halo.model_loading.lazy_safetensors.meta_shell - Materialized 2/2 non-persistent buffer(s) the meta dispatch stranded, from a config-only twin of Lfm2MoeForCausalLM
+12/14/2026 06:29:35 - INFO - halo.model_loading.parallel.ep - [Rank 0] Fused 76 expert parameters from individual keys
+12/14/2026 06:29:35 - INFO - halo.model_loading.parallel.ep - [Rank 0] Loading: 0 expert-sharded, 314 replicated, 0 ignored, 76 fused
+12/14/2026 06:29:35 - INFO - halo.model_loading.lazy_safetensors.materialization - Loaded 314 parameters (0 expert-sharded) to device=cuda:0
+12/14/2026 06:29:36 - INFO - halo.model_loading.parallel.ep - [Rank 2] Fused 76 expert parameters from individual keys
+12/14/2026 06:29:36 - INFO - halo.model_loading.parallel.ep - [Rank 2] Loading: 0 expert-sharded, 314 replicated, 0 ignored, 76 fused
+12/14/2026 06:29:36 - INFO - halo.model_loading.parallel.ep - [Rank 1] Fused 76 expert parameters from individual keys
+12/14/2026 06:29:36 - INFO - halo.model_loading.parallel.ep - [Rank 1] Loading: 0 expert-sharded, 314 replicated, 0 ignored, 76 fused
+12/14/2026 06:29:37 - INFO - halo.model_loading.lazy_safetensors.materialization - Loaded 314 parameters (0 expert-sharded) to device=cuda:2
+12/14/2026 06:29:37 - INFO - halo.model_loading.lazy_safetensors.materialization - Loaded 314 parameters (0 expert-sharded) to device=cuda:1
+12/14/2026 06:29:37 - INFO - halo.model_loading.parallel.ep - [Rank 3] Fused 76 expert parameters from individual keys
+12/14/2026 06:29:37 - INFO - halo.model_loading.parallel.ep - [Rank 3] Loading: 0 expert-sharded, 314 replicated, 0 ignored, 76 fused
+12/14/2026 06:29:37 - INFO - halo.model_loading.lazy_safetensors.materialization - Loaded 314 parameters (0 expert-sharded) to device=cuda:3
+12/14/2026 06:29:37 - INFO - halo.model_loading.parallel.ep - [Rank 3] Applying EP patching...
+12/14/2026 06:29:37 - INFO - halo.model_loading.parallel.ep - [Rank 1] Applying EP patching...
+12/14/2026 06:29:37 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=4)
+12/14/2026 06:29:37 - INFO - halo.model_loading.parallel.ep - [Rank 0] Applying EP patching...
+12/14/2026 06:29:37 - INFO - halo.model_loading.parallel.ep - [Rank 2] Applying EP patching...
+12/14/2026 06:29:37 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=4)
+12/14/2026 06:29:37 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=4)
+12/14/2026 06:29:37 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=4)
+12/14/2026 06:29:37 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.2.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.3.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.4.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.5.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.6.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.7.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.8.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.9.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.10.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.11.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.12.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.13.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched 38 MoE layers for EP with DeepEP
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.14.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched 38 MoE layers for EP with DeepEP
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.15.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.16.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.17.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched 38 MoE layers for EP with DeepEP
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.18.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.19.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.model_loading.buffer_repair - Fixed 1 rotary embedding inv_freq buffer(s) to float32
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.model_loading.buffer_repair - Fixed 1 rotary embedding inv_freq buffer(s) to float32
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.20.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.21.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.22.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.model_loading.parallel.ep - [Rank 2] EP lazy loading complete
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.model_loading.parallel.ep - [Rank 1] EP lazy loading complete
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.23.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.model_loading.buffer_repair - Fixed 1 rotary embedding inv_freq buffer(s) to float32
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.24.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.25.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.model_loading.parallel.ep - [Rank 3] EP lazy loading complete
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.26.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.27.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.28.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.29.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.30.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.31.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.32.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.33.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.34.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.35.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.36.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.37.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.38.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.39.feed_forward (Lfm2MoeSparseMoeBlock) -> EPLfm2MoELayer
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.routing - EPLfm2MoELayer: FP32 router (compute stays BF16)
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPLfm2MoELayer: 16/64 experts per EP rank, wire_width=2048, top_k=4, shared_experts=no, grouped_mm=True, glu_combine=silu, fp32_router=True, fp32_experts=False
+12/14/2026 06:29:38 - INFO - halo.distributed.expert_parallel.parallelize - Patched 38 MoE layers for EP with DeepEP
+12/14/2026 06:29:38 - INFO - halo.model_loading.buffer_repair - Fixed 1 rotary embedding inv_freq buffer(s) to float32
+12/14/2026 06:29:38 - INFO - halo.model_loading.parallel.ep - [Rank 0] EP lazy loading complete
+12/14/2026 06:29:38 - INFO - halo.runtime.load_coordination - [EP] model load timing: method=lazy_safetensors global_load_duration_sec=6.673 (world_size=4 wall span min_start→max_end across ranks)
+12/14/2026 06:29:38 - INFO - halo.distributed.context_parallel.model_rules - ✓ Model validated for Ulysses CP: attn=flash_attention_3, class=Lfm2MoeAttention, Q_heads=32→8, KV_heads=8→2
+12/14/2026 06:29:38 - INFO - halo.distributed.context_parallel.model_rules - ✓ Model validated for Ulysses CP: attn=flash_attention_3, class=Lfm2MoeAttention, Q_heads=32→8, KV_heads=8→2
+12/14/2026 06:29:38 - INFO - halo.distributed.context_parallel.model_rules - ✓ Model validated for Ulysses CP: attn=flash_attention_3, class=Lfm2MoeAttention, Q_heads=32→8, KV_heads=8→2
+12/14/2026 06:29:38 - INFO - halo.distributed.context_parallel.model_rules - ✓ Model validated for Ulysses CP: attn=flash_attention_3, class=Lfm2MoeAttention, Q_heads=32→8, KV_heads=8→2
+12/14/2026 06:29:40 - INFO - halo.distributed.context_parallel.ulysses_model - ✓ Patched 40 layers for Ulysses CP
+12/14/2026 06:29:40 - INFO - halo.distributed.context_parallel.ulysses_model - UlyssesModel: cp_size=4, cp_rank=1, patched_layers=40
+12/14/2026 06:29:40 - INFO - halo.distributed.context_parallel.ulysses_model - ✓ Patched 40 layers for Ulysses CP
+12/14/2026 06:29:40 - INFO - halo.distributed.context_parallel.ulysses_model - UlyssesModel: cp_size=4, cp_rank=2, patched_layers=40
+12/14/2026 06:29:40 - INFO - halo.distributed.context_parallel.ulysses_model - ✓ Patched 40 layers for Ulysses CP
+12/14/2026 06:29:40 - INFO - halo.distributed.context_parallel.ulysses_model - UlyssesModel: cp_size=4, cp_rank=3, patched_layers=40
+12/14/2026 06:29:40 - INFO - halo.distributed.context_parallel.short_conv - Patched 30 LFM2 ShortConv layer(s) for Ulysses CP (cp_size=4)
+12/14/2026 06:29:40 - INFO - halo.distributed.context_parallel.ulysses_model - ✓ Patched 40 layers for Ulysses CP
+12/14/2026 06:29:40 - INFO - halo.distributed.context_parallel.ulysses_model - UlyssesModel: cp_size=4, cp_rank=0, patched_layers=40
+12/14/2026 06:29:40 - INFO - halo.model_loading.parallel.loader - Model loaded with EP+CP (ep=4, cp=4)
+12/14/2026 06:29:40 - INFO - halo.entrypoints.model_setup - Tokenizer: TokenizersBackend(name_or_path='/tmp/models/lfm25_24b', vocab_size=124893, model_max_length=65536, padding_side='right', truncation_side='right', special_tokens={'bos_token': '<|startoftext|>', 'eos_token': '<|im_end|>', 'pad_token': '<|pad|>'}, added_tokens_decoder={
+	124893: AddedToken("<|pad|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124894: AddedToken("<|startoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124895: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124896: AddedToken("<|fim_pre|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124897: AddedToken("<|fim_mid|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124898: AddedToken("<|fim_suf|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124899: AddedToken("<|im_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124900: AddedToken("<|im_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124901: AddedToken("<think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	124902: AddedToken("</think>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	124903: AddedToken("<|tool_list_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124904: AddedToken("<|tool_list_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124905: AddedToken("<|tool_call_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	124906: AddedToken("<|tool_call_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=False),
+	124907: AddedToken("<image>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124908: AddedToken("<|img_row_1_col_1|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124909: AddedToken("<|img_row_1_col_2|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124910: AddedToken("<|img_row_1_col_3|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124911: AddedToken("<|img_row_1_col_4|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124912: AddedToken("<|img_row_1_col_5|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124913: AddedToken("<|img_row_1_col_6|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124914: AddedToken("<|img_row_1_col_7|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124915: AddedToken("<|img_row_1_col_8|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124916: AddedToken("<|img_row_1_col_9|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124917: AddedToken("<|img_row_1_col_10|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124918: AddedToken("<|img_row_2_col_1|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124919: AddedToken("<|img_row_2_col_2|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124920: AddedToken("<|img_row_2_col_3|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124921: AddedToken("<|img_row_2_col_4|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124922: AddedToken("<|img_row_2_col_5|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124923: AddedToken("<|img_row_2_col_6|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124924: AddedToken("<|img_row_2_col_7|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124925: AddedToken("<|img_row_2_col_8|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124926: AddedToken("<|img_row_2_col_9|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124927: AddedToken("<|img_row_2_col_10|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124928: AddedToken("<|img_row_3_col_1|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124929: AddedToken("<|img_row_3_col_2|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124930: AddedToken("<|img_row_3_col_3|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124931: AddedToken("<|img_row_3_col_4|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124932: AddedToken("<|img_row_3_col_5|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124933: AddedToken("<|img_row_3_col_6|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124934: AddedToken("<|img_row_3_col_7|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124935: AddedToken("<|img_row_3_col_8|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124936: AddedToken("<|img_row_3_col_9|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124937: AddedToken("<|img_row_3_col_10|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124938: AddedToken("<|img_row_4_col_1|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124939: AddedToken("<|img_row_4_col_2|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124940: AddedToken("<|img_row_4_col_3|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124941: AddedToken("<|img_row_4_col_4|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124942: AddedToken("<|img_row_4_col_5|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124943: AddedToken("<|img_row_4_col_6|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124944: AddedToken("<|img_row_4_col_7|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124945: AddedToken("<|img_row_4_col_8|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124946: AddedToken("<|img_row_4_col_9|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124947: AddedToken("<|img_row_4_col_10|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124948: AddedToken("<|img_row_5_col_1|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124949: AddedToken("<|img_row_5_col_2|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124950: AddedToken("<|img_row_5_col_3|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124951: AddedToken("<|img_row_5_col_4|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124952: AddedToken("<|img_row_5_col_5|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124953: AddedToken("<|img_row_5_col_6|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124954: AddedToken("<|img_row_5_col_7|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124955: AddedToken("<|img_row_5_col_8|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124956: AddedToken("<|img_row_5_col_9|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124957: AddedToken("<|img_row_5_col_10|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124958: AddedToken("<|img_row_6_col_1|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124959: AddedToken("<|img_row_6_col_2|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124960: AddedToken("<|img_row_6_col_3|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124961: AddedToken("<|img_row_6_col_4|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124962: AddedToken("<|img_row_6_col_5|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124963: AddedToken("<|img_row_6_col_6|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124964: AddedToken("<|img_row_6_col_7|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124965: AddedToken("<|img_row_6_col_8|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124966: AddedToken("<|img_row_6_col_9|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124967: AddedToken("<|img_row_6_col_10|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124968: AddedToken("<|img_row_7_col_1|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124969: AddedToken("<|img_row_7_col_2|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124970: AddedToken("<|img_row_7_col_3|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124971: AddedToken("<|img_row_7_col_4|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124972: AddedToken("<|img_row_7_col_5|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124973: AddedToken("<|img_row_7_col_6|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124974: AddedToken("<|img_row_7_col_7|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124975: AddedToken("<|img_row_7_col_8|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124976: AddedToken("<|img_row_7_col_9|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124977: AddedToken("<|img_row_7_col_10|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124978: AddedToken("<|img_row_8_col_1|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124979: AddedToken("<|img_row_8_col_2|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124980: AddedToken("<|img_row_8_col_3|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124981: AddedToken("<|img_row_8_col_4|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124982: AddedToken("<|img_row_8_col_5|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124983: AddedToken("<|img_row_8_col_6|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124984: AddedToken("<|img_row_8_col_7|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124985: AddedToken("<|img_row_8_col_8|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124986: AddedToken("<|img_row_8_col_9|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124987: AddedToken("<|img_row_8_col_10|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124988: AddedToken("<|img_row_9_col_1|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124989: AddedToken("<|img_row_9_col_2|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124990: AddedToken("<|img_row_9_col_3|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124991: AddedToken("<|img_row_9_col_4|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124992: AddedToken("<|img_row_9_col_5|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124993: AddedToken("<|img_row_9_col_6|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124994: AddedToken("<|img_row_9_col_7|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124995: AddedToken("<|img_row_9_col_8|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124996: AddedToken("<|img_row_9_col_9|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124997: AddedToken("<|img_row_9_col_10|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124998: AddedToken("<|img_row_10_col_1|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	124999: AddedToken("<|img_row_10_col_2|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	125000: AddedToken("<|img_row_10_col_3|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	125001: AddedToken("<|img_row_10_col_4|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	125002: AddedToken("<|img_row_10_col_5|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	125003: AddedToken("<|img_row_10_col_6|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	125004: AddedToken("<|img_row_10_col_7|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	125005: AddedToken("<|img_row_10_col_8|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	125006: AddedToken("<|img_row_10_col_9|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	125007: AddedToken("<|img_row_10_col_10|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	125008: AddedToken("<|img_thumbnail|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	125009: AddedToken("<|image_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	125010: AddedToken("<|image_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	125011: AddedToken("<|image_split|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	125012: AddedToken("<|audio_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	125013: AddedToken("<|text_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	125014: AddedToken("<|text_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	125015: AddedToken("<|mixed_start|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	125016: AddedToken("<|mixed_end|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+12/14/2026 06:29:40 - INFO - halo.entrypoints.model_setup - Model config: Lfm2MoeConfig {
+  "_halo_sinks_reset": true,
+  "architectures": [
+    "Lfm2MoeForCausalLM"
+  ],
+  "bos_token_id": 124894,
+  "conv_L_cache": 3,
+  "conv_bias": false,
+  "dtype": "bfloat16",
+  "eos_token_id": 124900,
+  "hidden_size": 2048,
+  "initializer_range": 0.02,
+  "intermediate_size": 11776,
+  "layer_types": [
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv",
+    "conv",
+    "conv",
+    "full_attention",
+    "conv"
+  ],
+  "max_position_embeddings": 131072,
+  "model_type": "lfm2_moe",
+  "moe_intermediate_size": 1536,
+  "norm_eps": 1e-05,
+  "norm_topk_prob": true,
+  "num_attention_heads": 32,
+  "num_dense_layers": 2,
+  "num_experts": 64,
+  "num_experts_per_tok": 4,
+  "num_hidden_layers": 40,
+  "num_key_value_heads": 8,
+  "output_router_logits": false,
+  "pad_token_id": 124893,
+  "rope_parameters": {
+    "rope_theta": 10000000.0,
+    "rope_type": "default"
+  },
+  "routed_scaling_factor": 1.0,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.26.0",
+  "use_cache": true,
+  "use_expert_bias": true,
+  "vocab_size": 128000
+}
+
+12/14/2026 06:29:40 - WARNING - halo.data.chat_render - The chat template's generation prompt opens a reply with '<think>', but a reply it renders for training opens with 'a<|im_end|>\n', so every trained reply follows a prefix the model never answers after when served under the same template variables. Pin a chat_template whose rendered reply starts with its generation prompt, with force_chat_template: true over a shipped one (for Gemma 4 26B-A4B and 31B, jinja-templates/gemma4/gemma4-chat.jinja), or, where the rendered reply is the form the template takes under another value of a switch such as enable_thinking, serve the trained model under that value.
+12/14/2026 06:29:40 - WARNING - halo.data.pipeline.map_cache_key - Dataset-map cache fingerprint for build_chat_row_processor.<locals>.process_row skips a value of type dict it cannot fingerprint — changes to that value will NOT invalidate the cache. If it affects the map output, thread it through cache_key_extras.
+12/14/2026 06:29:40 - WARNING - halo.data.pipeline.map_cache_key - Dataset-map cache fingerprint for build_chat_row_processor.<locals>.process_row skips a value of type dict it cannot fingerprint — changes to that value will NOT invalidate the cache. If it affects the map output, thread it through cache_key_extras.
+12/14/2026 06:29:40 - WARNING - halo.data.pipeline.map_cache_key - Dataset-map cache fingerprint for build_chat_row_processor.<locals>.process_row skips a value of type dict it cannot fingerprint — changes to that value will NOT invalidate the cache. If it affects the map output, thread it through cache_key_extras.
+12/14/2026 06:29:40 - WARNING - halo.data.pipeline.map_cache_key - Dataset-map cache fingerprint for build_chat_row_processor.<locals>.process_row skips a value of type dict it cannot fingerprint — changes to that value will NOT invalidate the cache. If it affects the map output, thread it through cache_key_extras.
+12/14/2026 06:29:42 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset)] Main (rank 0)...
+
+Processing dataset (num_proc=64):   0%|          | 0/205786 [00:00<?, ? examples/s][A
+Processing dataset (num_proc=64):   0%|          | 13/205786 [00:01<8:20:51,  6.85 examples/s][A
+Processing dataset (num_proc=64):   5%|▌         | 10946/205786 [00:02<00:41, 4697.57 examples/s][A
+Processing dataset (num_proc=64):  15%|█▌        | 31343/205786 [00:03<00:16, 10664.64 examples/s][A
+Processing dataset (num_proc=64):  25%|██▍       | 51070/205786 [00:04<00:11, 13853.03 examples/s][A
+Processing dataset (num_proc=64):  34%|███▎      | 69419/205786 [00:05<00:08, 15348.85 examples/s][A
+Processing dataset (num_proc=64):  44%|████▎     | 89599/205786 [00:06<00:06, 16907.00 examples/s][A
+Processing dataset (num_proc=64):  54%|█████▍    | 110878/205786 [00:07<00:05, 18281.21 examples/s][A
+Processing dataset (num_proc=64):  63%|██████▎   | 130518/205786 [00:08<00:04, 18702.87 examples/s][A
+Processing dataset (num_proc=64):  73%|███████▎  | 150304/205786 [00:09<00:02, 19035.94 examples/s][A
+Processing dataset (num_proc=64):  83%|████████▎ | 171312/205786 [00:10<00:01, 19625.39 examples/s][A
+Processing dataset (num_proc=64):  93%|█████████▎| 191160/205786 [00:11<00:00, 19652.63 examples/s][AProcessing dataset (num_proc=64): 100%|██████████| 205786/205786 [00:13<00:00, 14767.99 examples/s]
+
+Processing dataset (num_proc=64):   0%|          | 0/2079 [00:00<?, ? examples/s][A
+Processing dataset (num_proc=64):   1%|          | 13/2079 [00:01<04:14,  8.11 examples/s][A
+Processing dataset (num_proc=64):  94%|█████████▍| 1960/2079 [00:02<00:00, 920.81 examples/s][AProcessing dataset (num_proc=64): 100%|██████████| 2079/2079 [00:03<00:00, 687.10 examples/s]
+12/14/2026 06:29:59 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset)] Main (rank 0) completed
+12/14/2026 06:29:59 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset)] Rank 2 from the main rank's output...
+12/14/2026 06:29:59 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset)] Rank 3 from the main rank's output...
+12/14/2026 06:29:59 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset)] Rank 1 from the main rank's output...
+12/14/2026 06:30:00 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset)] Rank 2 from the main rank's output completed
+12/14/2026 06:30:00 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset)] Rank 1 from the main rank's output completed
+12/14/2026 06:30:00 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset)] Rank 3 from the main rank's output completed
+12/14/2026 06:30:00 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected input_ids)] Main (rank 0)...
+
+filtering rejected input_ids (num_proc=64):   0%|          | 0/205786 [00:00<?, ? examples/s][A
+filtering rejected input_ids (num_proc=64):   0%|          | 1000/205786 [00:01<05:42, 598.21 examples/s][A
+filtering rejected input_ids (num_proc=64):  63%|██████▎   | 129000/205786 [00:02<00:01, 53743.02 examples/s][Afiltering rejected input_ids (num_proc=64): 100%|██████████| 205786/205786 [00:03<00:00, 56903.15 examples/s]
+
+filtering rejected input_ids (num_proc=64):   0%|          | 0/2079 [00:00<?, ? examples/s][A
+filtering rejected input_ids (num_proc=64):   2%|▏         | 33/2079 [00:01<01:14, 27.54 examples/s][Afiltering rejected input_ids (num_proc=64): 100%|██████████| 2079/2079 [00:01<00:00, 1392.42 examples/s]
+12/14/2026 06:30:05 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected input_ids)] Main (rank 0) completed
+12/14/2026 06:30:05 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected input_ids)] Rank 3 from the main rank's output...
+12/14/2026 06:30:05 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected input_ids)] Rank 2 from the main rank's output...
+12/14/2026 06:30:05 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected input_ids)] Rank 1 from the main rank's output...
+12/14/2026 06:30:05 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected input_ids)] Rank 1 from the main rank's output completed
+12/14/2026 06:30:05 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected input_ids)] Rank 2 from the main rank's output completed
+12/14/2026 06:30:05 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected input_ids)] Rank 3 from the main rank's output completed
+12/14/2026 06:30:05 - INFO - halo.data.pipeline.rejected_rows - Filtered out 0/207865 examples (0.0%) rejected during processing (checked via input_ids)
+12/14/2026 06:30:05 - INFO - halo.data.collators.factory - 📊 Using DataCollatorForCompletionOnlyLM (CP mode, pad_to=4)
+12/14/2026 06:30:05 - INFO - halo.entrypoints.data_setup - Example(s) from train dataset:
+12/14/2026 06:30:05 - INFO - halo.entrypoints.data_setup - {'input_ids': [124894, 124899, 5922, 207, 26671, 278, 2803, 34, 28751, 88, 17658, 3431, 436, 342, 1319, 18511, 570, 302, 1972, 8738, 40964, 17, 15537, 3918, 309, 1074, 719, 310, 267, 6239, 5623, 4097, 13920, 2601, 22, 12119, 1419, 467, 18465, 6565, 19765, 34685, 20, 532, 1068, 8598, 845, 20, 45388, 1825, 375, 4099, 355, 9913, 415, 1582, 312, 2891, 1427, 284, 39748, 20, 23460, 38386, 20, 309, 267, 1391, 34609, 24822, 22, 7059, 2660, 296, 12599, 6440, 318, 2992, 355, 278, 2340, 1092, 296, 278, 5578, 302, 278, 6239, 5623, 44714, 415, 19765, 34685, 20, 309, 1119, 1676, 435, 1113, 310, 278, 9913, 2045, 39, 124900, 207, 124899, 63514, 207, 597, 2340, 1092, 296, 278, 5578, 302, 278, 6239, 5623, 44714, 415, 19765, 34685, 355, 47123, 17658, 3431, 436, 20, 309, 435, 15537, 3918, 309, 1074, 719, 310, 278, 9913, 2045, 22, 124900, 207, 124899, 5922, 207, 8535, 509, 8193, 4068, 622, 278, 10776, 2660, 374, 1017, 44714, 39, 124900, 207, 124899, 63514, 207, 12447, 20, 12599, 6440, 355, 278, 811, 3599, 2660, 374, 1017, 44714, 22, 124900, 207], 'attention_mask': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+12/14/2026 06:30:05 - INFO - halo.entrypoints.data_setup - Example(s) from test dataset:
+12/14/2026 06:30:05 - INFO - halo.entrypoints.data_setup - {'input_ids': [124894, 124899, 5922, 207, 3522, 1676, 278, 5748, 302, 278, 16938, 18013, 37188, 302, 8563, 3115, 278, 9104, 309, 5807, 8346, 2660, 310, 3571, 1907, 20, 309, 1030, 1676, 278, 5268, 37188, 1757, 4505, 16685, 415, 278, 3571, 4793, 296, 5881, 39, 124900, 207, 124899, 63514, 207, 597, 5748, 302, 278, 16938, 18013, 37188, 302, 8563, 20, 643, 355, 20972, 296, 278, 3214, 302, 16938, 589, 6378, 7245, 5583, 20, 11613, 1558, 278, 9104, 309, 5807, 8346, 2660, 310, 3571, 1907, 22, 440, 5268, 37188, 355, 4907, 3126, 2492, 2437, 14632, 12582, 39610, 309, 8209, 20, 1951, 278, 16938, 29549, 5253, 20, 278, 8697, 49224, 15413, 20, 309, 278, 16938, 42250, 30930, 20, 6875, 1907, 415, 4680, 2696, 310, 20300, 20, 48470, 1079, 985, 20, 309, 31740, 8346, 63908, 5210, 302, 278, 4909, 3878, 278, 5268, 37188, 11956, 4505, 16685, 415, 278, 3571, 4793, 296, 5881, 355, 1125, 851, 3135, 4793, 13212, 22, 440, 5268, 37188, 677, 4651, 37784, 415, 8292, 5807, 3571, 8209, 20, 1058, 405, 278, 8697, 27151, 30930, 20, 29549, 5881, 20, 309, 278, 22697, 42250, 30930, 22, 2329, 37784, 2675, 1907, 415, 278, 6936, 310, 835, 415, 4793, 12234, 309, 6924, 10013, 3257, 296, 648, 10419, 2352, 63908, 597, 5268, 37188, 735, 7136, 267, 3294, 302, 9104, 309, 4666, 61388, 23930, 5314, 395, 11725, 1907, 374, 29863, 296, 278, 3571, 4793, 22, 1389, 2122, 20, 278, 33842, 302, 8563, 342, 61094, 17, 1708, 4759, 19511, 17922, 296, 27733, 16275, 3906, 4294, 20, 10665, 20, 309, 3571, 1299, 20, 1657, 278, 40899, 23453, 21, 2603, 2529, 1708, 5506, 1907, 310, 835, 415, 4174, 375, 34747, 22507, 63908, 41295, 20, 278, 5268, 37188, 677, 267, 11433, 48370, 8061, 9522, 395, 4351, 1907, 415, 11723, 296, 8415, 13894, 20, 2558, 91, 11538, 20, 309, 4294, 8346, 22, 440, 6255, 735, 21982, 4402, 4793, 4243, 20, 1058, 405, 7966, 29648, 309, 31740, 16090, 20, 310, 1300, 1907, 6205, 415, 4793, 12234, 309, 6924, 267, 16045, 4638, 302, 278, 3571, 4793, 296, 5881, 63908, 37389, 20, 278, 5748, 302, 278, 16938, 18013, 37188, 302, 8563, 309, 851, 3135, 4793, 13212, 2675, 1907, 415, 267, 3294, 302, 9104, 309, 5807, 8346, 395, 11725, 876, 374, 6520, 29863, 296, 278, 3571, 4793, 22, 124900, 207, 124899, 5922, 207, 8535, 509, 3118, 622, 928, 7007, 302, 16389, 17520, 487, 278, 16938, 18013, 37188, 302, 8563, 815, 551, 10235, 383, 310, 6520, 29863, 296, 278, 3571, 4793, 39, 124900, 207, 124899, 63514, 207, 91522, 9, 440, 16938, 18013, 37188, 302, 8563, 677, 4798, 1196, 6520, 17520, 395, 551, 10235, 383, 310, 551, 115416, 29863, 296, 278, 3571, 4793, 22, 6066, 437, 267, 2173, 16389, 7007, 63990, 25, 22, 50918, 26677, 34, 26677, 355, 401, 8697, 25631, 309, 4011, 392, 815, 8517, 462, 278, 16938, 18013, 37188, 302, 8563, 296, 278, 229, 1099, 24, 91, 22, 904, 677, 2407, 2616, 734, 302, 5881, 589, 1028, 13686, 4123, 40294, 20, 309, 709, 3616, 551, 880, 5312, 1862, 278, 1530, 63908, 26, 22, 45998, 2021, 34, 2021, 355, 401, 8697, 1873, 1888, 15766, 21447, 815, 8517, 462, 278, 16938, 18013, 37188, 302, 8563, 296, 278, 2459, 229, 585, 24, 91, 22, 2298, 677, 2407, 2616, 401, 4174, 375, 34747, 18644, 309, 677, 5312, 296, 928, 302, 278, 1530, 589, 1028, 46235, 19106, 10816, 63908, 27, 22, 9138, 3116, 27084, 34, 3116, 27084, 355, 401, 8697, 43729, 683, 20, 25631, 20, 309, 32415, 815, 8517, 13992, 309, 13312, 3571, 462, 278, 16938, 18013, 37188, 302, 8563, 296, 278, 229, 843, 24, 91, 22, 904, 677, 2407, 2616, 267, 7960, 1653, 296, 5881, 309, 1862, 278, 1530, 374, 709, 5245, 10516, 302, 7921, 24054, 63908, 28, 22, 46487, 483, 1371, 15781, 842, 268, 34, 483, 1371, 15781, 842, 268, 355, 401, 8697, 56636, 309, 25631, 815, 8517, 462, 278, 16938, 18013, 37188, 302, 8563, 296, 278, 229, 1223, 24, 91, 22, 2298, 677, 2407, 2616, 734, 302, 5881, 589, 1028, 13686, 40294, 20, 309, 949, 3571, 677, 880, 5312, 467, 928, 302, 278, 1530, 589, 5344, 57674, 301, 63908, 29, 22, 42845, 33349, 34, 33349, 355, 401, 8697, 34690, 309, 36172, 392, 815, 8517, 462, 278, 16938, 18013, 37188, 302, 8563, 296, 278, 229, 585, 24, 91, 22, 2298, 677, 2407, 2616, 267, 14034, 9263, 961, 34690, 20, 3321, 415, 267, 3294, 302, 57674, 301, 296, 5881, 309, 1862, 278, 1530, 63908, 7079, 437, 1303, 267, 2173, 7007, 302, 278, 1196, 6520, 17520, 815, 551, 8517, 462, 278, 16938, 18013, 37188, 302, 8563, 22, 124900, 207, 124899, 5922, 207, 8535, 509, 4068, 622, 708, 836, 278, 40899, 23453, 21, 2603, 2529, 1708, 462, 278, 16938, 18013, 37188, 302, 8563, 39, 1712, 1676, 435, 835, 309, 1119, 437, 278, 5387, 374, 1907, 39, 124900, 207, 124899, 63514, 207, 597, 40899, 23453, 21, 2603, 2529, 1708, 462, 278, 16938, 18013, 37188, 302, 8563, 355, 267, 5245, 6936, 374, 1907, 310, 835, 415, 4174, 375, 34747, 22507, 20, 40294, 20, 309, 10680, 22, 440, 1708, 14134, 296, 267, 9967, 3294, 302, 10680, 487, 1862, 278, 1530, 310, 44831, 415, 1907, 309, 17025, 374, 9762, 10930, 302, 893, 63908, 597, 1708, 355, 4736, 310, 2675, 1907, 415, 2696, 310, 1530, 14251, 10680, 309, 1999, 876, 310, 6924, 11458, 3257, 3321, 415, 12234, 296, 648, 2352, 22, 36392, 20, 278, 10680, 3585, 10894, 2529, 687, 3118, 30196, 20, 7966, 29648, 20, 309, 28641, 20, 1962, 415, 1907, 432, 17025, 3466, 20, 309, 44831, 383, 860, 3616, 432, 6591, 63908, 597, 1708, 5387, 1907, 296, 2492, 3878, 22, 62053, 20, 435, 4351, 876, 415, 7138, 310, 1346, 15643, 302, 3571, 309, 1346, 10023, 310, 4294, 309, 10665, 22, 969, 7138, 510, 1300, 310, 115442, 648, 7921, 10454, 795, 309, 30915, 876, 310, 9390, 860, 40573, 432, 6292, 63908, 15282, 375, 20, 3321, 415, 5807, 10680, 510, 2675, 1907, 415, 11458, 2980, 8346, 22, 1715, 510, 6924, 18892, 918, 278, 11647, 1495, 309, 1610, 487, 278, 8437, 302, 12234, 815, 551, 819, 6520, 29863, 296, 278, 3571, 4793, 63908, 18623, 20, 278, 1708, 510, 1300, 310, 1960, 11458, 13212, 309, 10032, 374, 1907, 22, 3359, 3321, 415, 18763, 10680, 20, 1907, 551, 278, 6936, 310, 5621, 8854, 309, 1960, 10032, 395, 899, 1300, 876, 296, 648, 3365, 29863, 63908, 37389, 20, 278, 40899, 23453, 21, 2603, 2529, 1708, 462, 278, 16938, 18013, 37188, 302, 8563, 355, 267, 11458, 6936, 374, 1907, 310, 835, 415, 1530, 14251, 10680, 309, 6924, 11458, 3257, 395, 510, 1300, 876, 296, 648, 3365, 29863, 22, 124900, 207, 124899, 5922, 207, 17464, 912, 1022, 8346, 374, 1907, 462, 278, 16938, 18013, 37188, 302, 8563, 310, 1962, 432, 53008, 648, 20492, 4828, 302, 278, 16710, 309, 296, 4248, 302, 267, 3737, 11237, 39, 124900, 207, 124899, 63514, 207, 12447, 20, 912, 437, 1196, 8346, 374, 1907, 462, 278, 16938, 18013, 37188, 302, 8563, 310, 1962, 432, 53008, 648, 20492, 4828, 302, 278, 16710, 22, 440, 5268, 37188, 677, 3135, 4793, 13212, 4626, 5881, 20, 309, 11574, 21982, 4243, 309, 20300, 395, 1999, 1907, 310, 6924, 1650, 27937, 3257, 309, 7138, 63908, 5210, 2122, 355, 278, 16938, 18013, 37188, 302, 8563, 42250, 30930, 20, 643, 30191, 11574, 462, 39610, 1951, 278, 16938, 29549, 5253, 309, 278, 4100, 5159, 1502, 6828, 22, 11057, 815, 12726, 296, 278, 40466, 551, 278, 6936, 310, 1962, 296, 4248, 302, 5313, 33118, 309, 6924, 3257, 3321, 415, 5807, 4010, 688, 309, 22507, 63908, 41295, 20, 278, 5268, 37188, 21982, 8292, 37327, 309, 959, 13021, 4626, 278, 922, 395, 5491, 7525, 20300, 309, 1710, 3136, 56365, 22, 2329, 20300, 1836, 1879, 1558, 383, 309, 1111, 2480, 1192, 367, 309, 2675, 1907, 415, 278, 6936, 310, 53008, 648, 4550, 296, 4248, 302, 267, 3737, 11237, 63908, 597, 5268, 37188, 735, 2757, 837, 296, 267, 3294, 302, 9273, 4243, 309, 32752, 20, 1951, 278, 16938, 10339, 309, 278, 518, 1566, 16938, 10339, 302, 11612, 20, 8563, 20, 309, 44162, 22, 2329, 4243, 2675, 1907, 415, 7138, 310, 267, 16123, 11237, 309, 278, 6936, 310, 1962, 16023, 811, 5807, 22507, 309, 10680, 63908, 37389, 20, 278, 16938, 18013, 37188, 302, 8563, 4351, 1907, 415, 1196, 8346, 310, 1962, 309, 53008, 648, 20492, 4828, 302, 278, 16710, 309, 6924, 3257, 3321, 296, 1650, 27937, 4294, 27992, 22, 124900, 207, 124899, 5922, 207, 8535, 509, 4068, 622, 708, 836, 278, 3179, 37784, 278, 16938, 18013, 37188, 302, 8563, 677, 415, 5807, 3571, 8209, 20, 309, 1030, 1524, 37784, 7190, 278, 1907, 39, 124900, 207, 124899, 63514, 207, 12447, 20, 278, 16938, 18013, 37188, 302, 8563, 677, 4651, 37784, 415, 2492, 5807, 3571, 8209, 395, 2675, 267, 3294, 302, 8346, 374, 1907, 310, 6924, 10013, 3257, 309, 6205, 415, 4793, 12234, 22, 6066, 437, 267, 2173, 7007, 63990, 25, 22, 8697, 27151, 30930, 342, 2843, 55, 2770, 440, 16938, 18013, 37188, 302, 8563, 677, 267, 1286, 8810, 14588, 415, 278, 334, 3924, 20, 643, 5506, 1907, 310, 12726, 296, 7966, 29648, 309, 28641, 415, 334, 3924, 22507, 22, 440, 14588, 735, 4759, 278, 334, 3924, 8879, 20, 643, 4351, 267, 3294, 302, 5807, 2416, 8346, 374, 2943, 22507, 63908, 26, 22, 29549, 5881, 34, 11057, 462, 278, 16938, 18013, 37188, 302, 8563, 510, 12726, 296, 29549, 5881, 589, 21940, 29549, 6154, 20, 643, 4759, 28641, 309, 4294, 8346, 415, 278, 3628, 589, 5807, 36421, 309, 22507, 22, 440, 14588, 735, 4759, 278, 29549, 5881, 122829, 20, 643, 4351, 5776, 1757, 309, 7591, 10983, 310, 2943, 36421, 63908, 27, 22, 22697, 42250, 30930, 342, 5703, 55, 2770, 440, 16938, 18013, 37188, 302, 8563, 677, 267, 14588, 415, 278, 10984, 55, 20, 643, 4351, 1907, 415, 2696, 310, 5807, 2416, 8346, 1058, 405, 7966, 29648, 309, 28641, 22, 440, 14588, 735, 4759, 278, 10984, 55, 51384, 6154, 20, 643, 4351, 2943, 4010, 688, 415, 7591, 10983, 309, 3257, 3321, 415, 267, 5807, 40466, 63908, 28, 22, 16938, 42250, 30930, 342, 5197, 55, 2770, 440, 16938, 18013, 37188, 302, 8563, 677, 267, 4275, 3951, 415, 278, 11104, 55, 20, 415, 1196, 302, 278, 40466, 589, 3466, 735, 11912, 405, 17025, 3466, 462, 278, 5268, 37188, 22, 11057, 551, 1196, 8346, 310, 44831, 415, 278, 11104, 55, 20, 1951, 4294, 8346, 309, 28641, 415, 40466, 3466, 63908, 7079, 37784, 7190, 1907, 296, 2492, 3878, 22, 62053, 20, 685, 2675, 2696, 310, 5807, 22507, 309, 4793, 8200, 815, 510, 3254, 16931, 918, 278, 3571, 4793, 309, 2675, 14957, 309, 1757, 374, 2943, 22507, 22, 57340, 20, 685, 2675, 10013, 3257, 309, 8346, 374, 1907, 310, 1962, 415, 5807, 22507, 309, 6924, 7138, 310, 1650, 27937, 4294, 27992, 22, 12902, 20, 685, 1300, 310, 1960, 13212, 309, 10032, 2137, 278, 4793, 20, 643, 510, 373, 11458, 374, 1907, 405, 685, 38421, 383, 648, 1562, 29863, 296, 3571, 22, 124900, 207, 124899, 5922, 207, 117621, 20, 435, 589, 2006, 310, 7997, 395, 278, 16938, 18013, 37188, 302, 8563, 4351, 600, 1196, 8346, 374, 1907, 310, 6205, 415, 12234, 296, 278, 3571, 4793, 22, 3611, 685, 735, 3254, 1022, 2558, 91, 11538, 432, 3925, 94823, 374, 38437, 39, 124900, 207, 124899, 63514, 207, 12447, 20, 278, 16938, 18013, 37188, 302, 8563, 7136, 267, 3294, 302, 2558, 19137, 309, 3925, 24631, 8346, 374, 851, 38437, 22, 440, 5268, 37188, 677, 267, 11433, 48370, 8061, 9522, 395, 4351, 4267, 309, 1757, 310, 1907, 309, 17520, 405, 685, 9320, 918, 278, 3571, 4793, 63908, 597, 48370, 8061, 9522, 3616, 415, 267, 3294, 302, 4793, 13340, 310, 2675, 2558, 91, 11538, 309, 3925, 94823, 374, 38437, 22, 2329, 4793, 13340, 2456, 2437, 57674, 301, 20, 19106, 5334, 20, 32752, 20, 309, 2583, 18076, 22, 2637, 91, 11538, 309, 3925, 94823, 510, 8302, 8586, 20, 9145, 383, 278, 3487, 302, 278, 4793, 10183, 309, 278, 4550, 309, 10170, 302, 278, 17598, 63908, 597, 5268, 37188, 735, 21982, 4402, 28641, 309, 4243, 383, 11051, 3917, 310, 5949, 2416, 20, 1058, 405, 36154, 4361, 20, 31740, 20, 309, 5807, 10516, 299, 22, 2329, 4243, 437, 4736, 310, 2675, 1907, 309, 17520, 415, 10013, 4550, 309, 10163, 310, 1300, 876, 22931, 296, 278, 3571, 4793, 63908, 41295, 20, 278, 5268, 37188, 677, 267, 3135, 17520, 3497, 20, 415, 38437, 3321, 296, 267, 5765, 3294, 302, 7921, 6886, 1862, 278, 1530, 22, 969, 3497, 510, 373, 267, 11458, 7081, 374, 1907, 309, 17520, 405, 685, 30326, 648, 29863, 309, 6160, 729, 860, 8346, 63908, 37389, 20, 278, 16938, 18013, 37188, 302, 8563, 355, 13505, 310, 11968, 1907, 309, 17520, 405, 685, 9320, 918, 278, 3571, 4793, 20, 309, 7136, 267, 3294, 302, 2558, 19137, 309, 3925, 24631, 8346, 310, 1300, 876, 7841, 2556, 22, 124900, 207], 'attention_mask': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.callbacks.balancing - Enabled bias-update balancing on 38 EP MoE layers.
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.callbacks.balancing - Enabled bias-update balancing on 38 EP MoE layers.
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.callbacks.balancing - Enabled bias-update balancing on 38 EP MoE layers.
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.distributed.expert_parallel.moe_layer.balancing_bias - EPLfm2MoELayer: bias-update balancing via native 'expert_bias' (exports with every checkpoint)
+12/14/2026 06:30:05 - INFO - halo.callbacks.balancing - Enabled bias-update balancing on 38 EP MoE layers.
+12/14/2026 06:30:05 - WARNING - halo.trainers.sft - Setting loss_type to 'nll': TRL's 'chunked_nll' replaces the model's forward with its own lm_head projection, which skips the family's head transform and the router aux loss.
+12/14/2026 06:30:05 - INFO - halo.trainers.construction.accelerator - Created Accelerator with distributed_type: DistributedType.MULTI_GPU
+12/14/2026 06:30:05 - INFO - halo.trainers.construction.accelerator - Disabled native_amp to prevent fp32 output conversion (avoids OOM for long sequences)
+[INFO|trainer.py:727] 2026-12-14 06:30:05,815 >> max_steps is given, it will override any value given in num_train_epochs
+12/14/2026 06:30:05 - INFO - halo.callbacks.efficiency - Detected GPU: H200, Precision: bf16
+12/14/2026 06:30:05 - INFO - halo.callbacks.efficiency - GPU Peak FLOPS: 989.5 TFLOPS
+12/14/2026 06:30:05 - INFO - halo.callbacks.efficiency - Model FLOPS/token: 0.0567 TFLOPS
+12/14/2026 06:30:05 - INFO - halo.callbacks.efficiency -   Attention layout (this rank): 30×no-attention + 10×full @ width 4096 — score term measured per document from each batch; config fallback at max_seq_len=65536: 0.0161 TFLOPS/token
+12/14/2026 06:30:05 - INFO - halo.callbacks.efficiency - Local params: 6.76B
+12/14/2026 06:30:05 - INFO - halo.callbacks.efficiency - S-MFU: 64 experts, top_k=4, sparsity=0.062
+12/14/2026 06:30:05 - INFO - halo.callbacks.efficiency -   Expert params: 5.74B, Active params: 1.38B
+12/14/2026 06:30:05 - INFO - halo.callbacks.efficiency -   Active FLOPS/token: 0.0308 TFLOPS (dense: 0.0567 TFLOPS)
+12/14/2026 06:30:05 - INFO - halo.trainers.distributed_trainer -   Optimizer: AdamWBF16 (stochastic rounding, 6B/param)
+12/14/2026 06:30:05 - INFO - halo.trainers.parallelism.mode_setup - ✓ CP configured (NVLink-domain-local)
+12/14/2026 06:30:05 - INFO - halo.distributed.fsdp -   Applying FSDP2 for data parallelism (SHARD_GRAD_OP, 1D full-shard):
+12/14/2026 06:30:05 - INFO - halo.distributed.fsdp -     - DP group size: 4
+12/14/2026 06:30:05 - INFO - halo.distributed.fsdp -     - Mixed precision: torch.bfloat16
+12/14/2026 06:30:05 - INFO - halo.distributed.fsdp -     - reshard_after_forward: False
+12/14/2026 06:30:05 - INFO - halo.distributed.fsdp -     - Decoder layers per shard group: 2
+12/14/2026 06:30:05 - INFO - halo.distributed.fsdp -     - Ignored params: 114 (EP-module params and frozen dtype exclusions)
+12/14/2026 06:30:05 - INFO - halo.distributed.fsdp -   ✓ FSDP2 (SHARD_GRAD_OP) applied for data parallelism (22 shard groups)
+12/14/2026 06:30:05 - INFO - halo.trainers.parallelism.mode_setup - ✓ EP+CP mode configured
+/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+12/14/2026 06:30:05 - INFO - halo.models.gradient_checkpointing - Gradient checkpointing enabled on 41 modules (kwargs={'use_reentrant': True}, every_n_layers=1)
+12/14/2026 06:30:05 - INFO - halo.models.gradient_checkpointing - Gradient checkpointing enabled on 41 modules (kwargs={'use_reentrant': True}, every_n_layers=1)
+/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+12/14/2026 06:30:05 - INFO - halo.models.gradient_checkpointing - Gradient checkpointing enabled on 41 modules (kwargs={'use_reentrant': True}, every_n_layers=1)
+12/14/2026 06:30:05 - INFO - halo.models.gradient_checkpointing - Gradient checkpointing enabled on 41 modules (kwargs={'use_reentrant': True}, every_n_layers=1)
+12/14/2026 06:30:05 - INFO - halo.trainers.loop.evaluation - Evaluation metrics gather scoped to the 1 data-parallel replicas of 4 ranks (siblings return identical rows; a world gather would repeat each replica 4x).
+12/14/2026 06:30:05 - INFO - halo.trainers.parallelism.mode_setup -   Registered output capturing for FSDPLfm2MoeModel (keys: ['hidden_states', 'attentions', 'router_logits'])
+12/14/2026 06:30:05 - INFO - halo.entrypoints.script - Starting SFT training (mode: ep-cp)...
+12/14/2026 06:30:05 - INFO - halo.entrypoints.script -   EP size: 4
+12/14/2026 06:30:05 - INFO - halo.entrypoints.script -   CP size: 4
+12/14/2026 06:30:05 - INFO - halo.entrypoints.script -   DP size: 1
+12/14/2026 06:30:05 - INFO - halo.entrypoints.script -   Attention: flash_attention_3
+12/14/2026 06:30:05 - INFO - halo.entrypoints.script -   modality: text
+12/14/2026 06:30:06 - INFO - halo.optimizers.adamw_bf16 - ✓ AdamWBF16 optimizer: 6753.2M bf16 params (SR, fused Triton step, up to 1 per launch), 5.0M fp32 params (standard)
+[INFO|trainer.py:1633] 2026-12-14 06:30:06,667 >> ***** Running training *****
+[INFO|trainer.py:1634] 2026-12-14 06:30:06,667 >>   Num examples = 205,786
+[INFO|trainer.py:1635] 2026-12-14 06:30:06,667 >>   Num Epochs = 1
+[INFO|trainer.py:1636] 2026-12-14 06:30:06,667 >>   Num update steps per epoch = 205,786
+[INFO|trainer.py:1637] 2026-12-14 06:30:06,667 >>   Instantaneous batch size per device = 1
+[INFO|trainer.py:1640] 2026-12-14 06:30:06,667 >>   Total train batch size (w. parallel, distributed & accumulation) = 1
+[INFO|trainer.py:1641] 2026-12-14 06:30:06,667 >>   Gradient Accumulation steps = 1
+[INFO|trainer.py:1642] 2026-12-14 06:30:06,667 >>   Total optimization steps = 4
+[INFO|trainer.py:1643] 2026-12-14 06:30:06,668 >>   Number of trainable parameters = 6,758,161,664
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats - 
+===== Model view inside Trainer =====
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats - FSDPUlyssesModel(
+  (model): Lfm2MoeForCausalLM(
+    (model): FSDPLfm2MoeModel(
+      (embed_tokens): Embedding(128000, 2048, padding_idx=124893)
+      (layers): ModuleList(
+        (0-1): 2 x FSDPLfm2MoeDecoderLayer(
+          (conv): Lfm2MoeShortConv(
+            (conv): Conv1d(2048, 2048, kernel_size=(3,), stride=(1,), padding=(2,), groups=2048, bias=False)
+            (in_proj): Linear(in_features=2048, out_features=6144, bias=False)
+            (out_proj): Linear(in_features=2048, out_features=2048, bias=False)
+          )
+          (feed_forward): Lfm2MoeMLP(
+            (w1): Linear(in_features=2048, out_features=11776, bias=False)
+            (w3): Linear(in_features=2048, out_features=11776, bias=False)
+            (w2): Linear(in_features=11776, out_features=2048, bias=False)
+          )
+          (operator_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+          (ffn_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+        )
+        (2): FSDPLfm2MoeDecoderLayer(
+          (self_attn): Lfm2UlyssesAttention(
+            Q=32->8, KV=8->2
+            (original_attention): Lfm2MoeAttention(
+              (q_proj): Linear(in_features=2048, out_features=2048, bias=False)
+              (k_proj): Linear(in_features=2048, out_features=512, bias=False)
+              (v_proj): Linear(in_features=2048, out_features=512, bias=False)
+              (out_proj): Linear(in_features=2048, out_features=2048, bias=False)
+              (q_layernorm): Lfm2MoeRMSNorm((64,), eps=1e-05)
+              (k_layernorm): Lfm2MoeRMSNorm((64,), eps=1e-05)
+            )
+          )
+          (feed_forward): EPLfm2MoELayer(
+            (expert_lora_dropout): Identity()
+            (gate): Lfm2MoeTopKRouter()
+          )
+          (operator_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+          (ffn_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+        )
+        (3-5): 3 x FSDPLfm2MoeDecoderLayer(
+          (conv): Lfm2MoeShortConv(
+            (conv): Conv1d(2048, 2048, kernel_size=(3,), stride=(1,), padding=(2,), groups=2048, bias=False)
+            (in_proj): Linear(in_features=2048, out_features=6144, bias=False)
+            (out_proj): Linear(in_features=2048, out_features=2048, bias=False)
+          )
+          (feed_forward): EPLfm2MoELayer(
+            (expert_lora_dropout): Identity()
+            (gate): Lfm2MoeTopKRouter()
+          )
+          (operator_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+          (ffn_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+        )
+        (6): FSDPLfm2MoeDecoderLayer(
+          (self_attn): Lfm2UlyssesAttention(
+            Q=32->8, KV=8->2
+            (original_attention): Lfm2MoeAttention(
+              (q_proj): Linear(in_features=2048, out_features=2048, bias=False)
+              (k_proj): Linear(in_features=2048, out_features=512, bias=False)
+              (v_proj): Linear(in_features=2048, out_features=512, bias=False)
+              (out_proj): Linear(in_features=2048, out_features=2048, bias=False)
+              (q_layernorm): Lfm2MoeRMSNorm((64,), eps=1e-05)
+              (k_layernorm): Lfm2MoeRMSNorm((64,), eps=1e-05)
+            )
+          )
+          (feed_forward): EPLfm2MoELayer(
+            (expert_lora_dropout): Identity()
+            (gate): Lfm2MoeTopKRouter()
+          )
+          (operator_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+          (ffn_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+        )
+        (7-9): 3 x FSDPLfm2MoeDecoderLayer(
+          (conv): Lfm2MoeShortConv(
+            (conv): Conv1d(2048, 2048, kernel_size=(3,), stride=(1,), padding=(2,), groups=2048, bias=False)
+            (in_proj): Linear(in_features=2048, out_features=6144, bias=False)
+            (out_proj): Linear(in_features=2048, out_features=2048, bias=False)
+          )
+          (feed_forward): EPLfm2MoELayer(
+            (expert_lora_dropout): Identity()
+            (gate): Lfm2MoeTopKRouter()
+          )
+          (operator_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+          (ffn_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+        )
+        (10): FSDPLfm2MoeDecoderLayer(
+          (self_attn): Lfm2UlyssesAttention(
+            Q=32->8, KV=8->2
+            (original_attention): Lfm2MoeAttention(
+              (q_proj): Linear(in_features=2048, out_features=2048, bias=False)
+              (k_proj): Linear(in_features=2048, out_features=512, bias=False)
+              (v_proj): Linear(in_features=2048, out_features=512, bias=False)
+              (out_proj): Linear(in_features=2048, out_features=2048, bias=False)
+              (q_layernorm): Lfm2MoeRMSNorm((64,), eps=1e-05)
+              (k_layernorm): Lfm2MoeRMSNorm((64,), eps=1e-05)
+            )
+          )
+          (feed_forward): EPLfm2MoELayer(
+            (expert_lora_dropout): Identity()
+            (gate): Lfm2MoeTopKRouter()
+          )
+          (operator_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+          (ffn_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+        )
+        (11-13): 3 x FSDPLfm2MoeDecoderLayer(
+          (conv): Lfm2MoeShortConv(
+            (conv): Conv1d(2048, 2048, kernel_size=(3,), stride=(1,), padding=(2,), groups=2048, bias=False)
+            (in_proj): Linear(in_features=2048, out_features=6144, bias=False)
+            (out_proj): Linear(in_features=2048, out_features=2048, bias=False)
+          )
+          (feed_forward): EPLfm2MoELayer(
+            (expert_lora_dropout): Identity()
+            (gate): Lfm2MoeTopKRouter()
+          )
+          (operator_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+          (ffn_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+        )
+        (14): FSDPLfm2MoeDecoderLayer(
+          (self_attn): Lfm2UlyssesAttention(
+            Q=32->8, KV=8->2
+            (original_attention): Lfm2MoeAttention(
+              (q_proj): Linear(in_features=2048, out_features=2048, bias=False)
+              (k_proj): Linear(in_features=2048, out_features=512, bias=False)
+              (v_proj): Linear(in_features=2048, out_features=512, bias=False)
+              (out_proj): Linear(in_features=2048, out_features=2048, bias=False)
+              (q_layernorm): Lfm2MoeRMSNorm((64,), eps=1e-05)
+              (k_layernorm): Lfm2MoeRMSNorm((64,), eps=1e-05)
+            )
+          )
+          (feed_forward): EPLfm2MoELayer(
+            (expert_lora_dropout): Identity()
+            (gate): Lfm2MoeTopKRouter()
+          )
+          (operator_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+          (ffn_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+        )
+        (15-17): 3 x FSDPLfm2MoeDecoderLayer(
+          (conv): Lfm2MoeShortConv(
+            (conv): Conv1d(2048, 2048, kernel_size=(3,), stride=(1,), padding=(2,), groups=2048, bias=False)
+            (in_proj): Linear(in_features=2048, out_features=6144, bias=False)
+            (out_proj): Linear(in_features=2048, out_features=2048, bias=False)
+          )
+          (feed_forward): EPLfm2MoELayer(
+            (expert_lora_dropout): Identity()
+            (gate): Lfm2MoeTopKRouter()
+          )
+          (operator_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+          (ffn_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+        )
+        (18): FSDPLfm2MoeDecoderLayer(
+          (self_attn): Lfm2UlyssesAttention(
+            Q=32->8, KV=8->2
+            (original_attention): Lfm2MoeAttention(
+              (q_proj): Linear(in_features=2048, out_features=2048, bias=False)
+              (k_proj): Linear(in_features=2048, out_features=512, bias=False)
+              (v_proj): Linear(in_features=2048, out_features=512, bias=False)
+              (out_proj): Linear(in_features=2048, out_features=2048, bias=False)
+              (q_layernorm): Lfm2MoeRMSNorm((64,), eps=1e-05)
+              (k_layernorm): Lfm2MoeRMSNorm((64,), eps=1e-05)
+            )
+          )
+          (feed_forward): EPLfm2MoELayer(
+            (expert_lora_dropout): Identity()
+            (gate): Lfm2MoeTopKRouter()
+          )
+          (operator_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+          (ffn_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+        )
+        (19-21): 3 x FSDPLfm2MoeDecoderLayer(
+          (conv): Lfm2MoeShortConv(
+            (conv): Conv1d(2048, 2048, kernel_size=(3,), stride=(1,), padding=(2,), groups=2048, bias=False)
+            (in_proj): Linear(in_features=2048, out_features=6144, bias=False)
+            (out_proj): Linear(in_features=2048, out_features=2048, bias=False)
+          )
+          (feed_forward): EPLfm2MoELayer(
+            (expert_lora_dropout): Identity()
+            (gate): Lfm2MoeTopKRouter()
+          )
+          (operator_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+          (ffn_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+        )
+        (22): FSDPLfm2MoeDecoderLayer(
+          (self_attn): Lfm2UlyssesAttention(
+            Q=32->8, KV=8->2
+            (original_attention): Lfm2MoeAttention(
+              (q_proj): Linear(in_features=2048, out_features=2048, bias=False)
+              (k_proj): Linear(in_features=2048, out_features=512, bias=False)
+              (v_proj): Linear(in_features=2048, out_features=512, bias=False)
+              (out_proj): Linear(in_features=2048, out_features=2048, bias=False)
+              (q_layernorm): Lfm2MoeRMSNorm((64,), eps=1e-05)
+              (k_layernorm): Lfm2MoeRMSNorm((64,), eps=1e-05)
+            )
+          )
+          (feed_forward): EPLfm2MoELayer(
+            (expert_lora_dropout): Identity()
+            (gate): Lfm2MoeTopKRouter()
+          )
+          (operator_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+          (ffn_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+        )
+        (23-25): 3 x FSDPLfm2MoeDecoderLayer(
+          (conv): Lfm2MoeShortConv(
+            (conv): Conv1d(2048, 2048, kernel_size=(3,), stride=(1,), padding=(2,), groups=2048, bias=False)
+            (in_proj): Linear(in_features=2048, out_features=6144, bias=False)
+            (out_proj): Linear(in_features=2048, out_features=2048, bias=False)
+          )
+          (feed_forward): EPLfm2MoELayer(
+            (expert_lora_dropout): Identity()
+            (gate): Lfm2MoeTopKRouter()
+          )
+          (operator_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+          (ffn_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+        )
+        (26): FSDPLfm2MoeDecoderLayer(
+          (self_attn): Lfm2UlyssesAttention(
+            Q=32->8, KV=8->2
+            (original_attention): Lfm2MoeAttention(
+              (q_proj): Linear(in_features=2048, out_features=2048, bias=False)
+              (k_proj): Linear(in_features=2048, out_features=512, bias=False)
+              (v_proj): Linear(in_features=2048, out_features=512, bias=False)
+              (out_proj): Linear(in_features=2048, out_features=2048, bias=False)
+              (q_layernorm): Lfm2MoeRMSNorm((64,), eps=1e-05)
+              (k_layernorm): Lfm2MoeRMSNorm((64,), eps=1e-05)
+            )
+          )
+          (feed_forward): EPLfm2MoELayer(
+            (expert_lora_dropout): Identity()
+            (gate): Lfm2MoeTopKRouter()
+          )
+          (operator_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+          (ffn_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+        )
+        (27-29): 3 x FSDPLfm2MoeDecoderLayer(
+          (conv): Lfm2MoeShortConv(
+            (conv): Conv1d(2048, 2048, kernel_size=(3,), stride=(1,), padding=(2,), groups=2048, bias=False)
+            (in_proj): Linear(in_features=2048, out_features=6144, bias=False)
+            (out_proj): Linear(in_features=2048, out_features=2048, bias=False)
+          )
+          (feed_forward): EPLfm2MoELayer(
+            (expert_lora_dropout): Identity()
+            (gate): Lfm2MoeTopKRouter()
+          )
+          (operator_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+          (ffn_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+        )
+        (30): FSDPLfm2MoeDecoderLayer(
+          (self_attn): Lfm2UlyssesAttention(
+            Q=32->8, KV=8->2
+            (original_attention): Lfm2MoeAttention(
+              (q_proj): Linear(in_features=2048, out_features=2048, bias=False)
+              (k_proj): Linear(in_features=2048, out_features=512, bias=False)
+              (v_proj): Linear(in_features=2048, out_features=512, bias=False)
+              (out_proj): Linear(in_features=2048, out_features=2048, bias=False)
+              (q_layernorm): Lfm2MoeRMSNorm((64,), eps=1e-05)
+              (k_layernorm): Lfm2MoeRMSNorm((64,), eps=1e-05)
+            )
+          )
+          (feed_forward): EPLfm2MoELayer(
+            (expert_lora_dropout): Identity()
+            (gate): Lfm2MoeTopKRouter()
+          )
+          (operator_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+          (ffn_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+        )
+        (31-33): 3 x FSDPLfm2MoeDecoderLayer(
+          (conv): Lfm2MoeShortConv(
+            (conv): Conv1d(2048, 2048, kernel_size=(3,), stride=(1,), padding=(2,), groups=2048, bias=False)
+            (in_proj): Linear(in_features=2048, out_features=6144, bias=False)
+            (out_proj): Linear(in_features=2048, out_features=2048, bias=False)
+          )
+          (feed_forward): EPLfm2MoELayer(
+            (expert_lora_dropout): Identity()
+            (gate): Lfm2MoeTopKRouter()
+          )
+          (operator_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+          (ffn_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+        )
+        (34): FSDPLfm2MoeDecoderLayer(
+          (self_attn): Lfm2UlyssesAttention(
+            Q=32->8, KV=8->2
+            (original_attention): Lfm2MoeAttention(
+              (q_proj): Linear(in_features=2048, out_features=2048, bias=False)
+              (k_proj): Linear(in_features=2048, out_features=512, bias=False)
+              (v_proj): Linear(in_features=2048, out_features=512, bias=False)
+              (out_proj): Linear(in_features=2048, out_features=2048, bias=False)
+              (q_layernorm): Lfm2MoeRMSNorm((64,), eps=1e-05)
+              (k_layernorm): Lfm2MoeRMSNorm((64,), eps=1e-05)
+            )
+          )
+          (feed_forward): EPLfm2MoELayer(
+            (expert_lora_dropout): Identity()
+            (gate): Lfm2MoeTopKRouter()
+          )
+          (operator_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+          (ffn_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+        )
+        (35-37): 3 x FSDPLfm2MoeDecoderLayer(
+          (conv): Lfm2MoeShortConv(
+            (conv): Conv1d(2048, 2048, kernel_size=(3,), stride=(1,), padding=(2,), groups=2048, bias=False)
+            (in_proj): Linear(in_features=2048, out_features=6144, bias=False)
+            (out_proj): Linear(in_features=2048, out_features=2048, bias=False)
+          )
+          (feed_forward): EPLfm2MoELayer(
+            (expert_lora_dropout): Identity()
+            (gate): Lfm2MoeTopKRouter()
+          )
+          (operator_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+          (ffn_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+        )
+        (38): FSDPLfm2MoeDecoderLayer(
+          (self_attn): Lfm2UlyssesAttention(
+            Q=32->8, KV=8->2
+            (original_attention): Lfm2MoeAttention(
+              (q_proj): Linear(in_features=2048, out_features=2048, bias=False)
+              (k_proj): Linear(in_features=2048, out_features=512, bias=False)
+              (v_proj): Linear(in_features=2048, out_features=512, bias=False)
+              (out_proj): Linear(in_features=2048, out_features=2048, bias=False)
+              (q_layernorm): Lfm2MoeRMSNorm((64,), eps=1e-05)
+              (k_layernorm): Lfm2MoeRMSNorm((64,), eps=1e-05)
+            )
+          )
+          (feed_forward): EPLfm2MoELayer(
+            (expert_lora_dropout): Identity()
+            (gate): Lfm2MoeTopKRouter()
+          )
+          (operator_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+          (ffn_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+        )
+        (39): FSDPLfm2MoeDecoderLayer(
+          (conv): Lfm2MoeShortConv(
+            (conv): Conv1d(2048, 2048, kernel_size=(3,), stride=(1,), padding=(2,), groups=2048, bias=False)
+            (in_proj): Linear(in_features=2048, out_features=6144, bias=False)
+            (out_proj): Linear(in_features=2048, out_features=2048, bias=False)
+          )
+          (feed_forward): EPLfm2MoELayer(
+            (expert_lora_dropout): Identity()
+            (gate): Lfm2MoeTopKRouter()
+          )
+          (operator_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+          (ffn_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+        )
+      )
+      (rotary_emb): Lfm2MoeRotaryEmbedding()
+      (embedding_norm): Lfm2MoeRMSNorm((2048,), eps=1e-05)
+    )
+    (lm_head): Linear(in_features=2048, out_features=128000, bias=False)
+  )
+)
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats - Total number of parameters (this rank): 5,996,631,872
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats - Number of trainable parameters (this rank): 5,996,631,872
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats - Percentage of trainable parameters: 100.00%
+
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats - 
+===== Model parameter statistics (per rank) =====
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats - List of module groups with normalized names:
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats -   model.embed_tokens.weight      - trainable: 65,536,000 / 65,536,000 (100.00%)
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats -   model.layers.X.conv.conv.weight - trainable: 46,080 / 46,080 (100.00%)
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats -   model.layers.X.conv.in_proj.weight - trainable: 94,371,840 / 94,371,840 (100.00%)
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats -   model.layers.X.conv.out_proj.weight - trainable: 31,457,280 / 31,457,280 (100.00%)
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats -   model.layers.X.feed_forward.w1.weight - trainable: 12,058,624 / 12,058,624 (100.00%)
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats -   model.layers.X.feed_forward.w3.weight - trainable: 12,058,624 / 12,058,624 (100.00%)
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats -   model.layers.X.feed_forward.w2.weight - trainable: 12,058,624 / 12,058,624 (100.00%)
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats -   model.layers.X.operator_norm.weight - trainable: 20,480 / 20,480 (100.00%)
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats -   model.layers.X.ffn_norm.weight - trainable: 20,480 / 20,480 (100.00%)
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.q_proj.weight - trainable: 10,485,760 / 10,485,760 (100.00%)
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.k_proj.weight - trainable: 2,621,440 / 2,621,440 (100.00%)
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.v_proj.weight - trainable: 2,621,440 / 2,621,440 (100.00%)
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.out_proj.weight - trainable: 10,485,760 / 10,485,760 (100.00%)
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.q_layernorm.weight - trainable: 160 / 160 (100.00%)
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats -   model.layers.X.self_attn.k_layernorm.weight - trainable: 160 / 160 (100.00%)
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats -   model.layers.X.feed_forward.gate_up_proj - trainable: 3,825,205,248 / 3,825,205,248 (100.00%)
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats -   model.layers.X.feed_forward.down_proj - trainable: 1,912,602,624 / 1,912,602,624 (100.00%)
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats -   model.layers.X.feed_forward.gate.weight - trainable: 4,980,736 / 4,980,736 (100.00%)
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats -   model.embedding_norm.weight    - trainable: 512 / 512 (100.00%)
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats - 
+===== Model parameter dtypes =====
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats - Parameter dtypes breakdown:
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats -   torch.bfloat16  - total: 5,991,651,136 params, trainable: 5,991,651,136 (100.00%), memory: 11.16 GB
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats -   torch.float32   - total: 4,980,736 params, trainable: 4,980,736 (100.00%), memory: 19.00 MB
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats - Total parameter memory: 11.18 GB
+12/14/2026 06:30:06 - INFO - halo.callbacks.parameter_stats - ========================================
+
+12/14/2026 06:30:06 - INFO - halo.callbacks.balancing - BalancingBiasCallback active: 38 routers, update_rate=0.001, exclude_last_slot=False
+
+  0%|          | 0/4 [00:00<?, ?it/s][A12/14/2026 06:30:09 - INFO - halo.distributed.expert_parallel.deepep.backends - DeepEP ElasticBuffer backend: NVLink intranode (Gin disabled) (EP_DISABLE_GIN=1)
+12/14/2026 06:30:09 - INFO - halo.distributed.expert_parallel.deepep.backends - DeepEP ElasticBuffer (intra-node (NVLink), shared by every MoE layer): ep_size=4, hidden=2048, num_max_tokens_per_rank=768, num_sms=16
+12/14/2026 06:30:09 - INFO - halo.distributed.expert_parallel.deepep.backends - DeepEP ElasticBuffer (intra-node (NVLink), shared by every MoE layer): ep_size=4, hidden=2048, num_max_tokens_per_rank=768, num_sms=16
+12/14/2026 06:30:09 - INFO - halo.distributed.expert_parallel.deepep.backends - DeepEP ElasticBuffer (intra-node (NVLink), shared by every MoE layer): ep_size=4, hidden=2048, num_max_tokens_per_rank=768, num_sms=16
+12/14/2026 06:30:09 - INFO - halo.distributed.expert_parallel.deepep.backends - DeepEP ElasticBuffer (intra-node (NVLink), shared by every MoE layer): ep_size=4, hidden=2048, num_max_tokens_per_rank=768, num_sms=16
+12/14/2026 06:30:22 - INFO - halo.callbacks.balancing - BalancingBiasCallback: first update applied to 38 routers (reduce-group per-slot totals, router 0 — under TP/ETP partners recount shared tokens, a uniform scale the sign update is invariant to): [106.0, 34.0, 108.0, 104.0, 85.0, 42.0, 10.0, 97.0, 115.0, 172.0, 87.0, 67.0, 12.0, 115.0, 61.0, 52.0, 20.0, 70.0, 14.0, 62.0, 55.0, 131.0, 55.0, 0.0, 33.0, 62.0, 18.0, 30.0, 1.0, 87.0, 45.0, 51.0, 31.0, 44.0, 143.0, 3.0, 57.0, 62.0, 49.0, 49.0, 127.0, 36.0, 67.0, 239.0, 244.0, 20.0, 44.0, 3.0, 65.0, 80.0, 64.0, 54.0, 34.0, 104.0, 98.0, 25.0, 12.0, 27.0, 7.0, 83.0, 84.0, 57.0, 68.0, 63.0] | metrics: {'moe/load_max': 5.776875019073486, 'moe/load_min': 0.021540338173508644, 'moe/load_cv': 1.0370539426803589, 'moe/dead_frac': 0.032894738018512726, 'moe/load_max_first': 3.7683398723602295, 'moe/load_max_last': 6.3320465087890625, 'moe/num_layers': 38.0}
+
+ 25%|██▌       | 1/4 [00:15<00:46, 15.43s/it][A
+                                             [A{'loss': '0.8835', 'grad_norm': '31.3', 'learning_rate': '5e-06', 'parallelism/dp_size': 1, 'parallelism/ep_cp_mode': '1', 'parallelism/ep_size': 4, 'parallelism/num_ep_groups': 1, 'parallelism/cp_size': 4, 'num_unmasked_output_tokens_seen': 246, 'num_attended_tokens_seen': '1034', 'entropy': '0.5194', 'mean_token_accuracy': '0.8008', 'epoch': '4.859e-06', 'num_input_tokens_seen': 4136, 'train_runtime': '15.45', 'train_tokens_per_second': '267.8', 'moe/load_max': '5.777', 'moe/load_min': '0.02154', 'moe/load_cv': '1.037', 'moe/dead_frac': '0.03289', 'moe/load_max_first': '3.768', 'moe/load_max_last': '6.332', 'moe/num_layers': '38'}
+
+ 25%|██▌       | 1/4 [00:15<00:46, 15.43s/it][A
+                                             [A{'loss': '0.7414', 'grad_norm': '21.93', 'learning_rate': '4.268e-06', 'parallelism/dp_size': 1, 'parallelism/ep_cp_mode': '1', 'parallelism/ep_size': 4, 'parallelism/num_ep_groups': 1, 'parallelism/cp_size': 4, 'num_unmasked_output_tokens_seen': 395, 'num_attended_tokens_seen': '1386', 'entropy': '0.4805', 'mean_token_accuracy': '0.8121', 'epoch': '9.719e-06', 'num_input_tokens_seen': 5544, 'train_runtime': '15.87', 'train_tokens_per_second': '349.4', 'moe/load_max': '8.891', 'moe/load_min': '0.004785', 'moe/load_cv': '1.394', 'moe/dead_frac': '0.08224', 'moe/load_max_first': '4.364', 'moe/load_max_last': '5.727', 'moe/num_layers': '38'}
+
+ 50%|█████     | 2/4 [00:15<00:30, 15.43s/it][A12/14/2026 06:30:22 - INFO - halo.distributed.expert_parallel.deepep.backends - DeepEP arena grew 768 -> 1536 tokens/rank; the previous arena is retired rather than freed (handles from in-flight microbatches may still name it) and is released once this optimizer step's backwards are done.
+12/14/2026 06:30:22 - INFO - halo.distributed.expert_parallel.deepep.backends - DeepEP ElasticBuffer (intra-node (NVLink), shared by every MoE layer): ep_size=4, hidden=2048, num_max_tokens_per_rank=1536, num_sms=16
+12/14/2026 06:30:22 - INFO - halo.distributed.expert_parallel.deepep.backends - DeepEP ElasticBuffer (intra-node (NVLink), shared by every MoE layer): ep_size=4, hidden=2048, num_max_tokens_per_rank=1536, num_sms=16
+12/14/2026 06:30:22 - INFO - halo.distributed.expert_parallel.deepep.backends - DeepEP ElasticBuffer (intra-node (NVLink), shared by every MoE layer): ep_size=4, hidden=2048, num_max_tokens_per_rank=1536, num_sms=16
+12/14/2026 06:30:22 - INFO - halo.distributed.expert_parallel.deepep.backends - DeepEP ElasticBuffer (intra-node (NVLink), shared by every MoE layer): ep_size=4, hidden=2048, num_max_tokens_per_rank=1536, num_sms=16
+
+ 75%|███████▌  | 3/4 [00:26<00:08,  8.23s/it][A
+                                             [A{'loss': '0.6851', 'grad_norm': '5.88', 'learning_rate': '2.5e-06', 'parallelism/dp_size': 1, 'parallelism/ep_cp_mode': '1', 'parallelism/ep_size': 4, 'parallelism/num_ep_groups': 1, 'parallelism/cp_size': 4, 'num_unmasked_output_tokens_seen': 3732, 'num_attended_tokens_seen': '4871', 'entropy': '0.4553', 'mean_token_accuracy': '0.8223', 'epoch': '1.458e-05', 'num_input_tokens_seen': 19484, 'train_runtime': '26.86', 'train_tokens_per_second': '725.4', 'step_time_seconds': '10.99', 'avg_step_time_seconds': '10.99', 'step_tokens_per_second': '79.25', 'avg_tokens_per_second': '79.25', 'step_cluster_tokens_per_second': '317', 'avg_cluster_tokens_per_second': '317', 'step_data_wait_seconds': '0.0002', 'avg_data_wait_seconds': '0.0002', 'allocated_gb': '33.61', 'reserved_gb': '48.89', 'peak_allocated_gb': '46.96', 'training_peak_allocated_gb': '46.96', 'moe/load_max': '10.57', 'moe/load_min': '0.007846', 'moe/load_cv': '1.711', 'moe/dead_frac': '0.03865', 'moe/load_max_first': '6.069', 'moe/load_max_last': '7.812', 'moe/num_layers': '38'}
+
+ 75%|███████▌  | 3/4 [00:26<00:08,  8.23s/it][A
+                                             [A{'loss': '0.9645', 'grad_norm': '6.014', 'learning_rate': '7.322e-07', 'parallelism/dp_size': 1, 'parallelism/ep_cp_mode': '1', 'parallelism/ep_size': 4, 'parallelism/num_ep_groups': 1, 'parallelism/cp_size': 4, 'num_unmasked_output_tokens_seen': 5044, 'num_attended_tokens_seen': '6263', 'entropy': '0.8354', 'mean_token_accuracy': '0.718', 'epoch': '1.944e-05', 'num_input_tokens_seen': 25052, 'train_runtime': '27.27', 'train_tokens_per_second': '918.8', 'step_time_seconds': '0.41', 'avg_step_time_seconds': '5.7', 'step_tokens_per_second': '851.9', 'avg_tokens_per_second': '106.9', 'step_cluster_tokens_per_second': '3408', 'avg_cluster_tokens_per_second': '427.8', 'step_data_wait_seconds': '0.0002', 'avg_data_wait_seconds': '0.0002', 'allocated_gb': '33.61', 'reserved_gb': '48.89', 'peak_allocated_gb': '46.96', 'training_peak_allocated_gb': '46.96', 'moe/load_max': '7.018', 'moe/load_min': '0.01361', 'moe/load_cv': '1.232', 'moe/dead_frac': '0.0588', 'moe/load_max_first': '2.667', 'moe/load_max_last': '8.057', 'moe/num_layers': '38'}
+
+100%|██████████| 4/4 [00:27<00:00,  8.23s/it][A[INFO|trainer.py:2040] 2026-12-14 06:30:33,984 >> 
+
+Training completed. Do not forget to share your model on huggingface.co/models =)
+
+
+
+                                             [A{'train_runtime': '27.32', 'train_samples_per_second': '0.146', 'train_steps_per_second': '0.146', 'train_loss': '0.8186', 'parallelism/dp_size': 1, 'parallelism/ep_cp_mode': '1', 'parallelism/ep_size': 4, 'parallelism/num_ep_groups': 1, 'parallelism/cp_size': 4, 'num_unmasked_output_tokens_seen': 5044, 'epoch': '1.944e-05', 'num_input_tokens_seen': 25052, 'step_time_seconds': '0.41', 'avg_step_time_seconds': '5.7', 'step_tokens_per_second': '851.9', 'avg_tokens_per_second': '106.9', 'step_cluster_tokens_per_second': '3408', 'avg_cluster_tokens_per_second': '427.8', 'step_data_wait_seconds': '0.0002', 'avg_data_wait_seconds': '0.0002', 'allocated_gb': '33.61', 'reserved_gb': '48.89', 'peak_allocated_gb': '46.96', 'training_peak_allocated_gb': '46.96'}
+
+100%|██████████| 4/4 [00:27<00:00,  8.23s/it][A100%|██████████| 4/4 [00:27<00:00,  6.83s/it]
+12/14/2026 06:30:34 - INFO - halo.trainers.distributed_trainer - ✓ Released 38 DeepEP layers, freed 0 buffers
+12/14/2026 06:30:34 - INFO - halo.entrypoints.script - SFT training completed successfully!
+WORK_CP4_WALL_SECONDS=93
