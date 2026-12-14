@@ -15,9 +15,11 @@ from halo.runtime.ranks import is_global_main_process
 
 logger = logging.getLogger(__name__)
 
-_SHORT_CONV_CLASSES = (Lfm2MoeShortConv, Lfm2ShortConv)
+SHORT_CONV_CLASSES = (Lfm2MoeShortConv, Lfm2ShortConv)
+_SHORT_CONV_CLASSES = SHORT_CONV_CLASSES
 _SUPPORTED_DTYPES = (torch.float32, torch.bfloat16, torch.float16)
-_PATCHED_ATTR = "_halo_fused_short_conv"
+SHORT_CONV_PATCHED_ATTR = "_halo_fused_short_conv"
+_PATCHED_ATTR = SHORT_CONV_PATCHED_ATTR
 
 
 def _can_run_fused(module: nn.Module, hidden_states: torch.Tensor, cache, attention_mask, kwargs: dict) -> bool:
