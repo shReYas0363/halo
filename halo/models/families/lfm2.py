@@ -64,6 +64,8 @@ def _make_fused_forward(module: nn.Module, orig_forward):
 
 def apply_fused_short_conv(model: nn.Module) -> int:
     """Patch ``Lfm2MoeShortConv`` and ``Lfm2ShortConv`` modules in place to run the fused Triton kernel."""
+    if not isinstance(model, nn.Module):
+        return 0
     patched = 0
     warm_targets: set[tuple[torch.dtype, torch.device]] = set()
     for module in model.modules():

@@ -365,7 +365,7 @@ def load_model_and_tokenizer(
         mtp_head=mtp_head,
     )
     finalize_liger_after_direct_load(training_config, use_liger_kernel, model)
-    if getattr(args, "use_fused_short_conv", False):
+    if getattr(args, "use_fused_short_conv", True):
         apply_fused_short_conv(model)
     if context.policy_from_checkpoint:
         model.config._name_or_path = model_config.model_name_or_path

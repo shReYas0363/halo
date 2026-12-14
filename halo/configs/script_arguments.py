@@ -100,10 +100,10 @@ class ModelLoadArguments:
         },
     )
     use_fused_short_conv: bool = field(
-        default=False,
+        default=True,
         metadata={
             "help": "LFM2 / LFM2.5 only: patch Lfm2MoeShortConv and Lfm2ShortConv modules to run the fused "
-            "token-major Triton ShortConv kernel between in_proj and out_proj."
+            "token-major Triton ShortConv kernel between in_proj and out_proj (on by default; set false to disable)."
         },
     )
 

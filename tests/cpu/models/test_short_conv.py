@@ -126,6 +126,7 @@ def test_apply_fused_short_conv_is_idempotent():
 
 
 def test_noop_on_non_lfm2_model():
+    assert apply_fused_short_conv(SimpleNamespace()) == 0
     qwen = _tiny_qwen3()
     before = {name: mod.forward for name, mod in qwen.named_modules()}
     assert apply_fused_short_conv(qwen) == 0
@@ -255,23 +256,23 @@ def test_lora_gradient_flow_through_in_proj_and_out_proj(monkeypatch, patch_befo
             assert p.grad is None
 
 
-def test_use_fused_short_conv_defaults_off_in_config_and_parser(tmp_path):
-    assert ModelLoadArguments().use_fused_short_conv is False
-    assert SFTScriptArguments().use_fused_short_conv is False
+def test_use_fused_short_conv_defaults_on_in_config_and_parser(tmp_path):
+    assert ModelLoadArguments().use_fused_short_conv is True
+    assert SFTScriptArguments().use_fused_short_conv is True
 
     parser = HaloArgumentParser((SFTScriptArguments,))
     cfg_default = tmp_path / "default.yaml"
     cfg_default.write_text("dataset: test\n", encoding="utf-8")
     (args_default,) = parser.parse_dict(parser.load_values([str(cfg_default)]))
-    assert args_default.use_fused_short_conv is False
+    assert args_default.use_fused_short_conv is True
 
-    (args_cli,) = parser.parse_dict(parser.load_values([str(cfg_default), "--use_fused_short_conv=true"]))
-    assert args_cli.use_fused_short_conv is True
+    (args_cli,) = parser.parse_dict(parser.load_values([str(cfg_default), "--use_fused_short_conv=false"]))
+    assert args_cli.use_fused_short_conv is False
 
-    cfg_opt_in = tmp_path / "opt_in.yaml"
-    cfg_opt_in.write_text("dataset: test\nuse_fused_short_conv: true\n", encoding="utf-8")
-    (args_opt_in,) = parser.parse_dict(parser.load_values([str(cfg_opt_in)]))
-    assert args_opt_in.use_fused_short_conv is True
+    cfg_opt_out = tmp_path / "opt_out.yaml"
+    cfg_opt_out.write_text("dataset: test\nuse_fused_short_conv: false\n", encoding="utf-8")
+    (args_opt_out,) = parser.parse_dict(parser.load_values([str(cfg_opt_out)]))
+    assert args_opt_out.use_fused_short_conv is False
 
 
 def test_load_model_and_tokenizer_wires_use_fused_short_conv(monkeypatch):
@@ -294,22 +295,20 @@ def test_load_model_and_tokenizer_wires_use_fused_short_conv(monkeypatch):
     monkeypatch.setattr(model_setup, "resolve_quantization_config", lambda _mc, _tc: None)
     monkeypatch.setattr(model_setup, "finalize_liger_after_direct_load", lambda *_args: None)
 
-    for use_fused in (False, True):
+    for use_fused in (False, True, None):
         model = _tiny_lfm2_moe()
         monkeypatch.setattr(model_setup, "load_distributed_model", lambda *_a, m=model, **_kw: (m, MagicMock()))
-        args = SimpleNamespace(
-            reset_sinks=True,
-            train_sinks=False,
-            text_only_model=False,
-            use_fused_short_conv=use_fused,
-        )
+        args = SimpleNamespace(reset_sinks=True, train_sinks=False, text_only_model=False)
+        if use_fused is not None:
+            args.use_fused_short_conv = use_fused
+        expected = True if use_fused is None else use_fused
         loaded, _ = model_setup.load_model_and_tokenizer(context, training_config, model_config, args)
         flags = [
             getattr(mod.forward, "_halo_fused_short_conv", False)
             for mod in loaded.modules()
             if isinstance(mod, Lfm2MoeShortConv)
         ]
-        assert flags == [use_fused, use_fused]
+        assert flags == [expected, expected]
 
 
 if __name__ == "__main__":
